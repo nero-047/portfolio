@@ -1,9 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
-
-// Routes for real Markdown entries, written by scripts/generate-content.mjs.
-const routesFile = new URL('./app/generated/routes.generated.json', import.meta.url)
-const contentRoutes: string[] = existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, 'utf8')) : []
-
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
 
@@ -11,7 +5,7 @@ export default defineNuxtConfig({
     enabled: true
   },
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/broadsheet.css'],
 
   app: {
     head: {
@@ -19,30 +13,23 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
       script: [
         {
-          key: 'theme-init',
-          // Blocking, runs before first paint: applies the persisted explicit choice, or
-          // system preference otherwise, to <html data-theme> so there is no flash of the
-          // wrong theme. A legacy/invalid stored value (e.g. old tri-state "system") is
-          // treated as no override and cleared. Kept tiny and defensive — storage can be
-          // unavailable (private mode) or throw.
-          innerHTML: `(function(){try{var k='nero-theme',s=localStorage.getItem(k),o=s==='light'||s==='dark',d=window.matchMedia('(prefers-color-scheme: dark)').matches,r=o?s:(d?'dark':'light'),e=document.documentElement;e.dataset.theme=r;e.dataset.themeOverride=o?'true':'false';if(s&&!o){try{localStorage.removeItem(k)}catch(_){}}}catch(_){}})();`,
+          key: 'intro-gate',
+          // Blocking, before first paint. With motion allowed, .js-motion arms the
+          // reveal-on-scroll effects (so nothing flashes in and then hides). Returning
+          // visitors (cookie) and reduced-motion users skip the homepage intro.
+          // See assets/css/broadsheet.css and utils/intro.ts.
+          innerHTML: `(function(){try{var e=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r)e.classList.add('js-motion');if(r||/(?:^|; )rt_intro_seen=1/.test(document.cookie))e.classList.add('rt-intro-seen')}catch(_){}})();`,
           tagPriority: 'critical'
         }
       ]
-    }
+    },
+    // Page-to-page view transitions; each page sets its own slide direction.
+    viewTransition: true
   },
 
-  hooks: {
-    // Keep Three.js and the hero scene out of <link rel="prefetch">: they are fetched
-    // only by the hero's own eligibility/idle logic, never on phones or data-saver.
-    'build:manifest': (manifest) => {
-      for (const [key, entry] of Object.entries(manifest)) {
-        if (/three|HeroF1Scene/i.test(key) || /three|HeroF1Scene/i.test(entry.src ?? '')) {
-          entry.prefetch = false
-          entry.preload = false
-        }
-      }
-    }
+  // Installs Nuxt's view-transition router plugin (the app option above only sets defaults).
+  experimental: {
+    viewTransition: true
   },
 
   vite: {
@@ -55,7 +42,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     prerender: {
-      routes: contentRoutes,
+      // The homepage links every case file, so crawling from / finds them all.
       crawlLinks: true
     }
   }

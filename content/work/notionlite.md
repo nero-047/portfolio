@@ -1,7 +1,7 @@
 ---
 title: NotionLite
 description: A Notion-style collaborative workspace — nested pages, block-based editing, sharing and comments — built to understand how editors work.
-order: 4
+order: 3
 context: Personal project
 stack: [Next.js, Block editor, Auth]
 ---

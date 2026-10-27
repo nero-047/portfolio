@@ -6,10 +6,10 @@ Worker, database or Functions.
 | | |
 |---|---|
 | **Production URL** | <https://nero.is-a.dev> |
-| Canonical origin (single source of truth) | [`app/config/site.json`](app/config/site.json) — read by `app/config/site.ts` and `scripts/generate-content.mjs`. Change it there and nowhere else. |
+| Canonical origin (single source of truth) | [`app/config/site.json`](app/config/site.json) — read by `app/config/site.ts` and `scripts/generate-sitemap.mjs`. Change it there and nowhere else. |
 | Cloudflare Pages project | `rishigurung` (also reachable at `rishigurung.pages.dev`) |
 | Production branch | `main` |
-| Build command | `npm run build` (content generation + `nuxt generate`) |
+| Build command | `npm run build` (sitemap + `nuxt generate`) |
 | Output directory | `.output/public` |
 
 The Pages *project name* is `rishigurung` and is unrelated to the public domain —
@@ -38,19 +38,14 @@ npm run build && npm run preview   # wrangler pages dev on .output/public
 
 Changing `app/config/site.json` updates, in one build: canonical `<link>` tags, all
 `og:url` values, JSON-LD `@id`s and `url`s, the absolute `og:image`/`twitter:image`
-URLs, `sitemap.xml`, the `Sitemap:` line in `robots.txt`, and the URL printed in the
-site footer.
+URLs, `sitemap.xml`, and the `Sitemap:` line in `robots.txt`.
 
 ## Notes
 
-- `public/_headers` sets long-lived immutable caching for `/models/*`,
-  `/images/hero/*` and `/_nuxt/*`, plus basic security headers. The social card at
+- `public/_headers` sets long-lived immutable caching for `/_nuxt/*`, plus basic
+  security headers. The social card at
   `/images/social/card.png` is deliberately **not** immutable — it has no content hash
   and scrapers need to see updates.
-- Unknown URLs get HTTP 404 with `404.html` (Nuxt's client-rendered error page).
+- Unknown URLs get HTTP 404 with `404.html`, which renders the "Missing Person"
+  notice from `app/error.vue` on the client.
   There is no SPA catch-all redirect.
-- The 3D model (`/models/f1-75/…glb`) is never preloaded; it loads only on capable
-  desktop browsers after idle. See the hero section of the README.
-- `/case-studies` and `/blog` are prerendered but empty: they are excluded from the
-  sitemap, unlinked from navigation, and served `noindex, follow` while they have no
-  entries.

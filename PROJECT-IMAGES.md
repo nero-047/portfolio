@@ -7,46 +7,26 @@ generated "illustrative previews". NavCRM and NAVFarm are client software whose
 interfaces show customer data, and an image that only *looks* like the product tells a
 visitor less than nothing.
 
-So where a real, approved capture does not exist, the work is presented with the things
-that are genuinely mine to publish: structure, scope and reasoning. The homepage and the
-case studies use hand-authored structural diagrams
-([`app/components/ProjectDiagram.vue`](app/components/ProjectDiagram.vue)) instead. Those
-are real text in real elements, so they reflow, read correctly to a screen reader and
-follow the theme — and they are honest about what they are.
+So an exhibit only gets a screenshot when a real, approved capture exists. Every
+exhibit on the broadsheet carries an image, so a project without one needs a
+deliberate decision (a different exhibit, or a layout change) rather than a stand-in.
 
-NavCRM additionally states the constraint outright rather than hiding it, with a
-"Professional work · screenshots restricted" marker.
+## Adding an image
 
-## Adding a real image later
+1. Put the file under `public/images/` (`.webp` or `.avif` for photographic captures).
+2. In [`app/config/exhibits.ts`](app/config/exhibits.ts), point the exhibit's `image`
+   at it and write `file.alt` and `file.caption` to describe what is actually shown.
 
-Nothing in the layout needs to change when an approved capture exists.
-
-### On the homepage
-
-1. Put the file under `public/images/projects/` (`.webp` or `.avif` for photographic
-   captures; `.svg` only if it is genuinely vector art).
-2. In [`app/config/work.ts`](app/config/work.ts), set the entry's `image`:
-   ```ts
-   image: { src: '/images/projects/navfarm.webp', alt: 'What the image actually shows', width: 1600, height: 1200 }
-   ```
-   `alt` must describe what is shown — leave it `''` only if the image is purely
-   decorative and the surrounding text already carries the meaning.
-3. Render it in [`app/components/SelectedWork.vue`](app/components/SelectedWork.vue)
-   where that entry's `ProjectDiagram` currently sits, or alongside it.
-
-### On a case study page
-
-Add `cover: /images/projects/<file>` to the Markdown front matter. A `cover` takes
-precedence over `diagram` as the lead visual, so the diagram can either move into the
-body or be dropped from the front matter.
+The broadsheet renders every capture in greyscale with a multiply blend, so the
+original colours do not need to match the page.
 
 ## Constraints
 
 - Keep each image well under ~300KB; this is a fully static build with no image service.
 - Always give images explicit `width`/`height` (or a fixed `aspect-ratio` box) so
   nothing shifts as they load.
-- Only publish an image you are permitted to publish. If that is in any doubt, the
-  diagram is the better answer anyway.
+- Only publish an image you are permitted to publish. If that is in any doubt, leave
+  the project out.
 
 ## The social card
 

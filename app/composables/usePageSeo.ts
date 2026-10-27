@@ -54,7 +54,7 @@ export const personLd = {
   url: site.url,
   jobTitle: site.role,
   worksFor: { '@type': 'Organization', name: site.company },
-  sameAs: [site.github, site.linkedin, site.x]
+  sameAs: [site.github]
 }
 
 export const websiteLd = {
@@ -62,20 +62,6 @@ export const websiteLd = {
   name: site.name,
   url: site.url,
   author: { '@id': `${site.url}/#person` }
-}
-
-export function entryLd(collection: string, e: { title: string; description: string; date?: string; updated?: string; slug: string }) {
-  const type = collection === 'blog' ? 'BlogPosting' : collection === 'case-studies' ? 'Article' : 'CreativeWork'
-  return {
-    '@type': type,
-    headline: e.title,
-    name: e.title,
-    description: e.description,
-    url: abs(`/${collection}/${e.slug}`),
-    author: { '@id': `${site.url}/#person` },
-    ...(e.date && { datePublished: e.date }),
-    ...(e.updated && { dateModified: e.updated })
-  }
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {

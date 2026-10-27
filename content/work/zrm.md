@@ -1,7 +1,7 @@
 ---
 title: ZRM
 description: A personal CRM where the modules are data rather than code — industry-specific templates and workflow automation on top of a metadata-driven core.
-order: 3
+order: 4
 context: Personal project
 status: In progress
 stack: [Nx, Nuxt, Hono, Drizzle, Neon, Upstash Redis, Clerk]
