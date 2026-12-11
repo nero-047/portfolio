@@ -52,7 +52,7 @@ export const exhibits: Exhibit[] = [
     client: 'Personal · Jemero',
     source: 'jemero.com · sample data',
     title: 'Jemero',
-    summary: 'A multi-tenant SaaS CRM, built solo, where custom objects and fields are data, not code: a metadata model on PostgreSQL, real-time co-editing, email and calendar sync, workflow automation and a public API with webhooks. 244 test files and CI/CD. Personal project, pre-launch.',
+    summary: 'A multi-tenant SaaS CRM, built solo, where custom objects and fields live as database rows: a metadata model on PostgreSQL, real-time co-editing, email and calendar sync, workflow automation and a public API with webhooks. 244 test files and CI/CD. Personal project, pre-launch.',
     tags: ['Nuxt 4', 'Vue 3', 'Hono', 'Drizzle', 'PostgreSQL', 'Yjs'],
     year: 'Pre-launch · Solo',
     image: { src: '/images/projects/jemero-pipeline.webp', alt: 'Jemero pipeline board with sample deals in five stages, from New to Won, each card showing deal value, close date, company and contact.' },
@@ -61,18 +61,18 @@ export const exhibits: Exhibit[] = [
       seoDescription: 'Rishi Gurung’s pre-launch multi-tenant SaaS CRM: a metadata-driven data model on PostgreSQL, Yjs co-editing, email and calendar sync, workflow automation and a webhooks API, built on Nuxt 4, Hono and Drizzle.',
       kicker: 'Case File · Exhibit A · Jemero',
       headline: 'The CRM that is mostly data',
-      lead: 'Two multi-tenant systems hit the same wall from opposite sides. Jemero is the subject’s own answer to it: a multi-tenant SaaS CRM whose custom objects and fields are rows, not code.',
+      lead: 'Two multi-tenant systems hit the same wall from opposite sides. Jemero is the subject’s own answer to it: a multi-tenant SaaS CRM that stores custom objects and fields as rows in the database.',
       filed: 'Pre-launch',
       caption: 'Fig. 1. The Jemero pipeline board, pre-launch build. Sample data.',
       body: [
         { p: 'The subject has worked on two multi-tenant business systems (a CRM and a farm ERP), and both met the same wall. A CRM with one fixed idea of a “lead” is wrong for its second customer; an ERP that covers piggery, hatchery and shrimp with one generic record describes none of them well. The usual escape routes are forking per customer, or bolting on custom fields and hoping.' },
-        { p: 'NavCRM’s metadata-driven fields started the thought. Jemero takes it much further: a custom object, with its fields and relationships, is data in the database rather than a folder of code. Adding a new kind of record becomes a write, not a deploy, and two businesses run the same build and see different products.' },
+        { p: 'NavCRM’s metadata-driven fields started the thought. Jemero takes it much further: a custom object, with its fields and relationships, is stored as data in the database. Adding a new kind of record takes a database write and no deploy, and two businesses can run the same build and see different products.' },
         { p: 'The data model is the core of the file. It runs on PostgreSQL and combines JSONB with relational tables, with partitioned records and full-text search, so custom fields stay flexible without giving up indexes and joins where they matter.' },
-        { quote: '“A new kind of record should be a write, not a deploy.”' },
+        { quote: '“New record type? That’s a database write.”' },
         { p: 'Around that core sit the parts a CRM is judged on: email and calendar sync, workflow automation, real-time co-editing with Yjs, a public REST API with webhooks, and an interface in 11 languages.' },
         { p: 'The costs are entered plainly. Queries get indirect, so types, autocomplete and migrations that warn of breakage all have to be rebuilt. Validation moves to runtime. And the escape hatch matters more than the abstraction, because every system like this eventually meets a requirement the metadata cannot express.' },
         { p: 'Development is spec-first and AI-assisted with Claude Code. Every change is reviewed and tested before it merges: 244 test files across Vitest and Playwright, 92 database migrations and Docker-based CI/CD. The stack is Nuxt 4 and Vue 3 on the front, Hono on the back, and Drizzle ORM over PostgreSQL.' },
-        { p: 'Status: a personal project, pre-launch. It is on file because it asks the question under the subject’s day job: how much of a business system can be data instead of code.' }
+        { p: 'Status: a personal project, pre-launch. It is on file because it asks the question under the subject’s day job: how much of a business system can live in data.' }
       ],
       specs: [
         ['Front-end', 'Nuxt 4 · Vue 3'],
@@ -115,7 +115,7 @@ export const exhibits: Exhibit[] = [
         { p: 'Tenant isolation is the structural decision. Operators and tenants live in separate MySQL databases, so one customer’s records never share tables with another’s. On top of that sit role-based permissions, JWT authentication with SSO and two-factor sign-in, Socket.IO for real-time updates and Firebase for push notifications.' },
         { quote: '“The API is the real product. A web page can be reloaded; a mobile build cannot.”' },
         { p: 'Being the only developer changes what “done” means. Adding one field is an API change, a validation change, a web form, a mobile form and a migration, and nobody else is there to catch what it breaks. So the subject wrote test suites for the backend, the web app and the mobile app, and set up a CI gate that runs lint, build and tests on every pull request before anything merges.' },
-        { p: 'The figure is the dashboard as it appears on the product’s public page, with sample data. Screens from the live system are not entered in evidence: they carry real customer records.' }
+        { p: 'The figure is the dashboard as it appears on the product’s public page, with sample data. Screens from the live system stay out of evidence because they carry real customer records.' }
       ],
       specs: [
         ['Back-end', 'NestJS · Drizzle ORM'],
@@ -153,14 +153,14 @@ export const exhibits: Exhibit[] = [
       filed: '2026 · ongoing',
       caption: 'Fig. 1. The NAVFarm console dashboard. Farm names and figures replaced with sample data.',
       body: [
-        { p: 'NAVFarm is an ERP and operations platform for farm businesses. A single customer is not a single farm: it is a company, or several, running different kinds of operation (piggery, hatchery, shrimp), each with its own way of recording what happened today. The job is a redevelopment rather than a greenfield build: a system already in use, with data in it and people depending on it.' },
-        { p: 'The structural decision the platform rests on is that a tenant is provisioned, not filtered. Each one gets its own isolated data instead of sharing tables behind a tenant_id column. Beneath it sit companies and operational areas, and beneath those the lines of business. Almost every question the product answers is answered by walking that hierarchy: who may see this record, which company owns this animal, what “this month” means for a hatchery versus a shrimp pond.' },
-        { p: 'Isolation is not free, and the file records where the bill lands. Provisioning becomes a first-class operation that has to succeed or roll back cleanly. Migrations fan out across every tenant and can partially fail. Anything platform-wide needs a deliberate answer rather than a GROUP BY. For a product whose customers are separate businesses, the desk regards it as the right trade.' },
-        { quote: '“A tenant is not a row.”' },
-        { p: 'Piggery, hatchery and shrimp are not three copies of one module with different labels. The working answer is a shared spine (tenancy, companies, operational areas, identity, reporting) with the domain-specific parts kept separate. An Nx monorepo keeps those boundaries visible in the dependency graph instead of in someone’s head.' },
+        { p: 'NAVFarm is an ERP and operations platform for farm businesses. A single customer is usually a company, or several, running different kinds of operation (piggery, hatchery, shrimp), each with its own way of recording what happened today. The job is a redevelopment of a system already in use, with data in it and people depending on it.' },
+        { p: 'The structural decision the platform rests on is that each tenant is provisioned with its own isolated data. No tables are shared behind a tenant_id column. Beneath it sit companies and operational areas, and beneath those the lines of business. Almost every question the product answers is answered by walking that hierarchy: who may see this record, which company owns this animal, what “this month” means for a hatchery versus a shrimp pond.' },
+        { p: 'Isolation has costs, and the file records where they land. Provisioning becomes a first-class operation that has to succeed or roll back cleanly. Migrations fan out across every tenant and can partially fail. Anything platform-wide needs its own design, because one GROUP BY no longer reaches every tenant. For a product whose customers are separate businesses, the desk regards it as the right trade.' },
+        { quote: '“Every tenant is provisioned.”' },
+        { p: 'Piggery, hatchery and shrimp each record different things. The working answer is a shared spine (tenancy, companies, operational areas, identity, reporting) with the domain-specific parts kept separate. An Nx monorepo writes those boundaries into the dependency graph.' },
         { p: 'Day to day the subject owns major frontend and product workflows across NestJS services, Next.js interfaces and the MySQL schema underneath: master data, inventory, sales, batch creation, daily feed and activity entry, multi-tenant access, and user and role management. The job also covers code review, releases and deployments, and the server issues that come with running a live system.' },
         { p: 'The subject also built the platform’s voice assistant. Speech is converted to text and an LLM parses the intent, so people on the farm can enter records and set reminders by speaking instead of typing.' },
-        { p: 'The figure is the console dashboard with every farm name and figure replaced by sample data. Screens with customers’ live data are not entered in evidence.' }
+        { p: 'The figure is the console dashboard with every farm name and figure replaced by sample data. Screens with customers’ live data stay out of evidence.' }
       ],
       specs: [
         ['Front-end', 'Next.js'],
@@ -182,7 +182,7 @@ export const exhibits: Exhibit[] = [
     letter: 'D',
     featured: true,
     client: 'Smart India Hackathon · 2023',
-    source: 'a concept mockup, not a screenshot',
+    source: 'a concept mockup drawn for this file',
     title: 'SIH Grand Finalist',
     summary: 'Grand finalist at Smart India Hackathon 2023: one of 1,282 teams selected from more than 44,000, about the top 3%. Built the Node.js/Express backend and the FastAPI recommendation service for Bharat Bharman, an app for exploring India’s culture and heritage. Not publicly released.',
     tags: ['Node.js', 'Express', 'FastAPI', 'React', 'Culture & heritage'],
@@ -195,7 +195,7 @@ export const exhibits: Exhibit[] = [
       headline: 'The hackathon that went to the final',
       lead: 'At Smart India Hackathon 2023, the subject’s team built Bharat Bharman, an app for exploring India’s culture and heritage, and took it to the grand finale as one of 1,282 teams selected from more than 44,000. The backend and the recommendation service were Rishi’s part of it.',
       filed: '2023',
-      caption: 'Fig. 1. Concept mockup drawn for this file; not a screenshot of the hackathon build, which was never publicly released.',
+      caption: 'Fig. 1. Concept mockup drawn for this file. The hackathon build was never publicly released.',
       body: [
         { p: 'Smart India Hackathon is a nationwide hackathon. In 2023, 1,282 teams were selected for the grand finale from more than 44,000, about the top 3%, and the subject’s team was one of them.' },
         { p: 'The theme was India’s culture and heritage. Bharat Bharman was built for the hackathon: an app for exploring heritage sites, reading about each one and getting suggestions for where to go next. Rishi’s part was the backend: a Node.js and Express service with a FastAPI recommendation service beside it, plus contributions to the React frontend. It was never publicly released.' },
@@ -240,7 +240,7 @@ export const exhibits: Exhibit[] = [
       caption: 'Fig. 1. The navfarm.com homepage, as published.',
       body: [
         { p: 'Before NAVFarm the platform, there was navfarm.com the website. From October to December 2025 the subject worked on contract and rebuilt the public site alone, from a static HTML export, in Tailwind CSS and JavaScript.' },
-        { p: 'The constraint was the environment. The site had to stay on the shared Linux hosting it already lived on, so the work went into what could be changed inside it rather than into replacing it.' },
+        { p: 'The constraint was the environment. The site had to stay on the shared Linux hosting it already lived on, so the work went into what could be changed inside it.' },
         { quote: '“Average load time: from about 6.5 seconds to under 3.”' },
         { p: 'The measurable part of the file is speed. Through a Cloudflare CDN, caching, asset optimisation and lazy loading, average load time fell from about 6.5 seconds to under 3.' },
         { p: 'The site also does some work of its own: an ROI calculator, and lead forms that write straight to Google Sheets.' },
@@ -275,14 +275,14 @@ export const exhibits: Exhibit[] = [
       seoDescription: 'How Rishi Gurung built consultingprudence.com in Next.js, with a chatbot on the OpenAI API, tool calling and LangChain that books consultations and saves them to Google Sheets.',
       kicker: 'Case File · Exhibit F · consultingprudence.com',
       headline: 'A front door that books the meeting',
-      lead: 'A consultancy website built in Next.js, with an assistant that does more than talk: it books the consultation and tells the consultant.',
+      lead: 'A consultancy website built in Next.js, with an assistant that books the consultation and tells the consultant.',
       filed: '2026',
       caption: 'Fig. 1. No approved capture on file.',
       body: [
         { p: 'During the internship at Prudence Technology, between January and April 2026, the subject built consultingprudence.com in Next.js and Tailwind CSS, with a SQLite-backed blog, and fixed its on-page SEO.' },
-        { p: 'The exhibit’s distinguishing feature is the chatbot. It runs on the OpenAI API with tool calling and LangChain, streams its replies, and acts rather than merely answers: rule-based consultation booking, a notification to the consultant, and the booking saved to Google Sheets.' },
+        { p: 'The exhibit’s distinguishing feature is the chatbot. It runs on the OpenAI API with tool calling and LangChain, streams its replies and takes action: it books consultations by the business’s rules, notifies the consultant and saves the booking to Google Sheets.' },
         { quote: '“The visitor asks a question. The site answers, then books the meeting.”' },
-        { p: 'The desk notes the division of labour. The model handles the conversation; the booking itself follows rules the business set; and the record lands in a tool the business already uses.' }
+        { p: 'The desk notes the division of labour. The model handles the conversation, and the booking follows rules the business set. The record lands in Google Sheets, which the business already uses.' }
       ],
       specs: [
         ['Front-end', 'Next.js · Tailwind CSS'],
@@ -318,11 +318,11 @@ export const exhibits: Exhibit[] = [
       caption: 'Fig. 1. A personal build; no capture on file.',
       body: [
         { p: 'NotionLite is an independent build: a Notion-style collaborative workspace. It covers nested pages, block-based editing with drag-and-drop, authentication, public and private sharing, collaboration, per-block comments and a small amount of AI writing assistance.' },
-        { p: 'Editors look simple and are not. A document is a tree of blocks, not a string, so every interaction is a tree edit. Keyboard behaviour is the product: Enter, Backspace at the start of a block, and arrows across block boundaries are where an editor feels right or broken. And state has to be authoritative somewhere; the browser’s own editing model will fight for that authority if allowed.' },
+        { p: 'Editors look simple and are not. A document is a tree of blocks, so every interaction is a tree edit. Keyboard behaviour is the product: Enter, Backspace at the start of a block, and arrows across block boundaries are where an editor feels right or broken. And state has to be authoritative somewhere; the browser’s own editing model will fight for that authority if allowed.' },
         { quote: '“Structure does the work that decoration is usually asked to do.”' },
-        { p: 'The aim was calm interaction: how much can be removed before an interface stops being usable. The finding, mostly, is that spacing and alignment say what a block is. A border is not needed for that.' },
-        { p: 'Sharing is where it got interesting. Nested pages with public and private sharing is a permission problem in a document’s clothes: a page inherits from its parent until something overrides it, and a comment belongs to a block whose page can change visibility after the comment exists. None of it shows in the interface, which is the point, and it was most of the work.' },
-        { p: 'A personal project, not a product: there are no usage numbers, and none are invented here.' }
+        { p: 'The aim was calm interaction: how much can be removed before an interface stops being usable. The finding, mostly, is that spacing and alignment can say what a block is without a border.' },
+        { p: 'Sharing is where it got interesting. Nested pages with public and private sharing turn out to be a permission problem: a page inherits from its parent until something overrides it, and a comment belongs to a block whose page can change visibility after the comment exists. None of it shows in the interface, which is the point, and it was most of the work.' },
+        { p: 'A personal project with no users to count.' }
       ],
       specs: [
         ['Front-end', 'Next.js'],

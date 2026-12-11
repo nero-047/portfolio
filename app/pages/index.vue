@@ -74,9 +74,9 @@ const career = [
 ]
 
 const desk = [
-  { label: 'Direct line', value: email, href: `mailto:${email}`, note: 'For roles, contracts and questions about the work.' },
+  { label: 'Direct line', value: email, href: `mailto:${email}`, note: 'For roles and contracts.' },
   { label: 'The Desk', value: 'Delhi, India', note: 'IST · UTC+5:30.' },
-  { label: 'Availability', value: 'Open to engineering roles', note: 'Full-time at Prudence Technology. Open to software engineering roles across backend, full-stack and platform work.' }
+  { label: 'Availability', value: 'Open to engineering roles', note: 'Full-time at Prudence Technology. Open to backend and full-stack software engineering roles.' }
 ]
 
 onMounted(() => {
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
               </div>
               <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> Rishi Gurung, software engineer, New Delhi.</p>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
-                <p>Rishi works across backend, web and mobile on multi-tenant platforms: the data model, the APIs, the interfaces on top and the deployment path that puts them in front of users.</p>
+                <p>Rishi designs the data model and API of a multi-tenant platform, builds the web and mobile screens on top of it, and ships it to the server.</p>
                 <p>The working method: trace a problem through every layer, then make the smallest change that fixes it. The record runs from a contract job and an internship to Prudence Technology, where the subject built NavCRM alone and now co-develops NAVFarm.</p>
               </div>
             </div>
@@ -278,7 +278,7 @@ onBeforeUnmount(() => {
               </span>
             </div>
           </div>
-          <p class="lab__note">Findings record how often each tool is used in the work on file, not a ranking of skill.</p>
+          <p class="lab__note">Findings record how often each tool appears in the work on file.</p>
         </div>
       </section>
 
@@ -311,13 +311,13 @@ onBeforeUnmount(() => {
           <div class="letters rv rv-settle">
             <div class="letters__form">
               <h3>Put it in writing</h3>
-              <p class="letters__intro">A role to fill, a project in mind or a question about the work. Send it here and Rishi will reply.</p>
+              <p class="letters__intro">Have a role or a project? Send it here and Rishi will reply.</p>
               <form :action="`mailto:${email}`" method="post" enctype="text/plain">
                 <div class="letters__pair">
                   <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" placeholder="Jane Doe" required></div>
                   <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="jane@company.com" required></div>
                 </div>
-                <div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="A role, a project, a contract..."></div>
+                <div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="A role or a contract"></div>
                 <div class="field"><label for="contact-message">The story</label><textarea id="contact-message" name="message" placeholder="Tell Rishi what you're building." required /></div>
                 <div class="letters__actions">
                   <span>Replies come from Delhi · IST</span>
@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
       <div class="wrap-rt">
         <div class="foot__name">Rishi Gurung</div>
         <div class="foot__grid">
-          <div><p class="foot__about">A software engineer in Delhi, India. Builds and runs multi-tenant platforms at Prudence Technology, NavCRM and NAVFarm, across backend, web and mobile. This broadsheet is set in Caslon and Franklin.</p></div>
+          <div><p class="foot__about">A software engineer in Delhi, India. Builds and runs NavCRM and NAVFarm, two multi-tenant platforms at Prudence Technology. This broadsheet is set in Caslon and Franklin.</p></div>
           <div>
             <h4>Sections</h4>
             <a class="link-pencil-bright" href="#work">Selected Works</a>
