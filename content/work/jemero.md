@@ -1,10 +1,10 @@
 ---
-title: ZRM
-description: A personal CRM where the modules are data rather than code — industry-specific templates and workflow automation on top of a metadata-driven core.
+title: Jemero
+description: A multi-tenant SaaS CRM where custom objects and fields are data rather than code, on a metadata-driven PostgreSQL core.
 order: 4
 context: Personal project
-status: In progress
-stack: [Nx, Nuxt, Hono, Drizzle, Neon, Upstash Redis, Clerk]
+status: Pre-launch
+stack: [Nuxt 4, Vue 3, Hono, Drizzle, PostgreSQL, Yjs]
 ---
 
 ## Context
@@ -18,7 +18,7 @@ who uses it. An ERP that tries to cover piggery, hatchery and shrimp with one ge
 either fork the code per customer or bolt on a custom-fields feature and hope.
 
 NavCRM already has metadata-driven fields, and working on them is what started this.
-ZRM is me taking that idea much further, on my own time, to find out where it breaks.
+Jemero is me taking that idea much further, on my own time, to find out where it breaks.
 
 ## The bet: modules as data
 
@@ -45,27 +45,9 @@ Finding out whether the trade is worth it is the point of building it.
 
 ## Why this stack
 
-Nx because it is a monorepo problem: a metadata-driven system has a schema layer that
-both the frontend and the backend must agree on exactly, and a shared library with a
-visible dependency graph is a better home for that than a published package I would
-have to version against myself.
-
-Nuxt and Hono because the frontend is static-first and the backend wants to be small.
-Drizzle over Neon because the schema is the interesting part and I want it in TypeScript
-where the metadata layer can reach it. Redis for the things that should not touch
-Postgres on every request. Clerk because authentication is a solved problem and solving
-it again is not what I am trying to learn.
-
-## Deployment shape
-
-The frontend is on Cloudflare Pages; the backend is on a VPS.
-
-That split is deliberate, and it is the opposite of how I would have done it a year ago.
-The frontend is static output with no runtime, so a CDN is exactly the right host for it
-and costs nothing. The backend is a long-lived process with a database connection pool
-and background work, which is precisely the shape that serverless makes awkward and a
-plain server makes boring. Picking the right host per half beats picking one host and
-bending both halves to fit it.
+Nuxt 4 and Vue 3 on the front, Hono on the back, and Drizzle over PostgreSQL, because the
+schema is the interesting part and I want it in TypeScript where the metadata layer can
+reach it. Yjs handles real-time co-editing.
 
 ## Status
 
