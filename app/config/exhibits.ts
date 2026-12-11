@@ -182,37 +182,39 @@ export const exhibits: Exhibit[] = [
     letter: 'D',
     featured: true,
     client: 'Smart India Hackathon · 2023',
-    source: 'a concept illustration — not a screenshot',
+    source: 'a concept mockup — not a screenshot',
     title: 'SIH Grand Finalist',
-    summary: 'Bharat Bharman, a cultural-heritage travel platform, taken to the Smart India Hackathon 2023 grand finale: one of 1,282 teams selected from more than 44,000, about the top 3%. The subject built the Node.js/Express backend and the FastAPI recommendation service.',
-    tags: ['Node.js', 'Express', 'FastAPI', 'React'],
+    summary: 'Bharat Bharman, an app for exploring India’s culture and heritage, built for Smart India Hackathon 2023 and taken to the grand finale as one of 1,282 teams selected from more than 44,000, about the top 3%. The subject built the Node.js/Express backend and the FastAPI recommendation service. Not publicly released.',
+    tags: ['Node.js', 'Express', 'FastAPI', 'React', 'Culture & heritage'],
     year: '2023 · Team · ~Top 3%',
-    image: { src: '/images/projects/sih-2023-concept.webp', alt: 'Concept illustration for Bharat Bharman, a cultural-heritage travel platform: a line drawing of a monument for the brief, a React web app feeding a Node.js and Express backend and a FastAPI recommendation service, and the result, grand finalist at about the top 3% of 44,000+ teams.' },
+    image: { src: '/images/projects/sih-2023-concept.webp', alt: 'Concept mockup of Bharat Bharman: three phone screens for exploring Indian heritage sites, a heritage site page and a list of sites picked for the traveller, beside the theme, the entry and the result.' },
     file: {
       seoTitle: 'Case File: Smart India Hackathon 2023 — grand finalist',
-      seoDescription: 'Rishi Gurung’s Smart India Hackathon 2023 grand-finalist project, Bharat Bharman: one of 1,282 teams selected from 44,000+. The Node.js/Express backend and FastAPI recommendation service for a cultural-heritage travel platform.',
+      seoDescription: 'Rishi Gurung’s Smart India Hackathon 2023 grand-finalist project, Bharat Bharman: an app about India’s culture and heritage with a Node.js/Express backend and a FastAPI recommendation service, one of 1,282 teams selected from 44,000+.',
       kicker: 'Case File · Exhibit D · Smart India Hackathon',
       headline: 'The hackathon that went to the final',
-      lead: 'At Smart India Hackathon 2023, the subject’s team took Bharat Bharman, a cultural-heritage travel platform, to the grand finale as one of 1,282 teams selected from more than 44,000. The backend and the recommendation service were Rishi’s part of it.',
+      lead: 'At Smart India Hackathon 2023, the subject’s team built Bharat Bharman, an app for exploring India’s culture and heritage, and took it to the grand finale as one of 1,282 teams selected from more than 44,000. The backend and the recommendation service were Rishi’s part of it.',
       filed: '2023',
-      caption: 'Fig. 1 — concept illustration drawn from the project record; not a screenshot of the build.',
+      caption: 'Fig. 1 — concept mockup drawn for this file; not a screenshot of the hackathon build, which was never publicly released.',
       body: [
-        { p: 'Smart India Hackathon is a nationwide hackathon. In 2023, 1,282 teams were selected for the grand finale from more than 44,000, about the top 3%, and the subject’s team was one of them with Bharat Bharman, a platform for cultural-heritage travel.' },
-        { p: 'Rishi’s part of the build was the backend: a Node.js and Express service, a FastAPI recommendation service alongside it, and contributions to the React frontend.' },
+        { p: 'Smart India Hackathon is a nationwide hackathon. In 2023, 1,282 teams were selected for the grand finale from more than 44,000, about the top 3%, and the subject’s team was one of them.' },
+        { p: 'The theme was India’s culture and heritage. Bharat Bharman was built for the hackathon: an app for exploring heritage sites, reading about each one and getting suggestions for where to go next. Rishi’s part was the backend — a Node.js and Express service and a FastAPI recommendation service alongside it — plus contributions to the React frontend. It was never publicly released.' },
         { quote: '“Grand finalist, Smart India Hackathon 2023 — about the top 3%.”' },
-        { p: 'It is the earliest exhibit in the file, entered during a B.Tech in Computer Science at Chandigarh Engineering College — and the first appearance of a pattern the later exhibits repeat: the subject working on the parts of a system nobody sees.' }
+        { p: 'It is the earliest exhibit in the file, entered during a B.Tech in Computer Science at Chandigarh Engineering College. With no public release to photograph, the figure above is a concept mockup drawn for this page.' }
       ],
       specs: [
         ['Project', 'Bharat Bharman'],
+        ['Theme', 'India’s culture and heritage'],
         ['Back-end', 'Node.js · Express'],
         ['Service', 'FastAPI recommendations'],
         ['Front-end', 'React (contributed)'],
-        ['Domain', 'Cultural-heritage travel'],
         ['Result', 'Grand finalist · ~top 3%'],
+        ['Field', '1,282 of 44,000+ teams'],
+        ['Release', 'Built for SIH · not public'],
         ['Role', 'Team member'],
         ['Entered', '2023']
       ],
-      related: ['navcrm', 'navfarm-com']
+      related: ['jemero', 'navcrm']
     }
   },
   {
