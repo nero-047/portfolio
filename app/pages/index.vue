@@ -286,12 +286,20 @@ onBeforeUnmount(() => {
       <section id="career" class="sec">
         <div class="wrap-rt">
           <RtSectionHead kicker="Known Whereabouts" title="The Career Ledger" meta="Movements on record since 2022" />
-          <div class="ledger">
-            <div v-for="(row, i) in career" :key="row[0]" class="ledger__row rv rv-settle" :style="delay(i * 120)">
-              <div class="ledger__date"><span class="rv-stampchild">{{ row[0] }}</span></div>
-              <div class="ledger__role">{{ row[1] }}<b>{{ row[2] }}</b></div>
-              <div class="ledger__body">{{ row[3] }}</div>
+          <div class="career">
+            <div class="ledger">
+              <div v-for="(row, i) in career" :key="row[0]" class="ledger__row rv rv-settle" :style="delay(i * 120)">
+                <div class="ledger__date"><span class="rv-stampchild">{{ row[0] }}</span></div>
+                <div class="ledger__role">{{ row[1] }}<b>{{ row[2] }}</b></div>
+                <div class="ledger__body">{{ row[3] }}</div>
+              </div>
             </div>
+            <figure class="feature rv rv-develop">
+              <div class="feature__frame">
+                <img src="/images/rishi-gurung-colonnade.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="960" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="front__caption"><b>Pictured:</b> Rishi Gurung, full length.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -593,6 +601,14 @@ onBeforeUnmount(() => {
 
 /* Career ledger */
 .ledger { border-top: 2px solid var(--rt-ink); }
+.career { display: grid; gap: 34px; }
+.feature { margin: 0; max-width: 420px; }
+.feature__frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
+.feature__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+@media (min-width: 940px) {
+  .career { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .feature { position: sticky; top: 96px; }
+}
 .ledger__row { display: grid; grid-template-columns: 1fr; align-items: baseline; gap: 6px; border-bottom: 1px solid var(--rt-ink-25); padding: 22px 4px; }
 @media (min-width: 600px) { .ledger__row { grid-template-columns: 170px 1fr 0.9fr; gap: 24px; } }
 .ledger__date { font: 400 13px/1.5 var(--rt-mono); color: var(--rt-ink-soft); }
