@@ -46,97 +46,11 @@ export interface Exhibit {
 
 export const exhibits: Exhibit[] = [
   {
-    slug: 'navcrm',
+    slug: 'jemero',
     letter: 'A',
     featured: true,
-    client: 'Prudence · NavCRM',
-    source: 'consultingprudence.com — product page',
-    title: 'NavCRM',
-    summary: 'A multi-tenant CRM built by the subject as its sole developer, from database design to the Android app: a NestJS and Drizzle REST API, a Next.js web app and a React Native app, with SSO, 2FA and role-based access. In internal production use.',
-    tags: ['NestJS', 'Next.js', 'React Native', 'MySQL', 'Drizzle', 'SSO · 2FA'],
-    year: '2026 — Now · Sole developer',
-    image: { src: '/images/projects/navcrm-dashboard.webp', alt: 'NavCRM web dashboard with sample data: lead, deal and won-deal counters, a sales pipeline funnel, sales channel and deal-stage charts, and a calendar with upcoming tasks.' },
-    file: {
-      seoTitle: 'Case File: NavCRM — a multi-tenant CRM, built alone',
-      seoDescription: 'How Rishi Gurung built NavCRM as its sole developer: a NestJS and Drizzle REST API, a Next.js web app and a React Native Android app, with tenant isolation, SSO, 2FA and a CI gate on every pull request.',
-      kicker: 'Case File · Exhibit A · NavCRM',
-      headline: 'One developer, three surfaces',
-      lead: 'A multi-tenant CRM with a REST API, a web app and an Android app, all built by one person. The subject started it as a prototype during an internship and has been its sole developer since. It is in internal production use.',
-      filed: '2026 — ongoing',
-      caption: 'Fig. 1 — the NavCRM web dashboard, as shown on the product’s public page. Sample data.',
-      body: [
-        { p: 'NavCRM is a multi-tenant CRM platform. The first prototype came out of a mobile internship between January and April 2026: backend APIs, web and mobile screens and login, built alone and revised from user feedback. From May 2026, as a Software Developer at Prudence Technology, the subject took it the rest of the way as its sole developer, from database design to the Android app.' },
-        { p: 'The system is three surfaces over one API: a NestJS REST backend on Drizzle ORM, a Next.js web app and a React Native Android app. The working parts are the ones a CRM lives on — leads, opportunities, tasks, meetings, notes, contacts, clients and complaint tickets — plus metadata-driven fields and a platform admin portal.' },
-        { p: 'Tenant isolation is the structural decision. Operators and tenants live in separate MySQL databases, so one customer’s records never share tables with another’s. On top of that sit role-based permissions, JWT authentication with SSO and two-factor sign-in, Socket.IO for real-time updates and Firebase for push notifications.' },
-        { quote: '“The API is the real product. A web page can be reloaded; a mobile build cannot.”' },
-        { p: 'Being the only developer changes what “done” means. Adding one field is an API change, a validation change, a web form, a mobile form and a migration, and nobody else is there to catch what it breaks. So the subject wrote test suites for the backend, the web app and the mobile app, and set up a CI gate that runs lint, build and tests on every pull request before anything merges.' },
-        { p: 'The figure is the dashboard as it appears on the product’s public page, with sample data. Screens from the live system are not entered in evidence: they carry real customer records.' }
-      ],
-      specs: [
-        ['Back-end', 'NestJS · Drizzle ORM'],
-        ['Web', 'Next.js'],
-        ['Mobile', 'React Native · Android'],
-        ['Data', 'MySQL · operator and tenant databases'],
-        ['Auth', 'JWT · SSO · 2FA · roles'],
-        ['Real-time', 'Socket.IO · Firebase push'],
-        ['Quality', 'Tests on all three surfaces · CI on every PR'],
-        ['Role', 'Sole developer'],
-        ['Entered', '2026'],
-        ['Status', 'In internal production use']
-      ],
-      related: ['navfarm', 'jemero']
-    }
-  },
-  {
-    slug: 'navfarm',
-    letter: 'B',
-    featured: true,
-    client: 'Prudence · NAVFarm platform',
-    source: 'navfarm.com — product page',
-    title: 'NAVFarm',
-    summary: 'A farm ERP rebuilt as a multi-tenant platform: every tenant provisioned with its own isolated data, and piggery, hatchery and shrimp kept genuinely separate. Co-developed in a team of two, including a voice assistant that turns speech into records and reminders.',
-    tags: ['Next.js', 'NestJS', 'MySQL', 'Redis', 'Drizzle', 'LLM · speech-to-text'],
-    year: '2026 — Now · Team of two',
-    image: { src: '/images/projects/navfarm-app.webp', alt: 'Two NAVFarm Android app screens: a hatchery batch list with start dates and status, and a daily data-entry form for one batch.' },
-    file: {
-      seoTitle: 'Case File: NAVFarm — a multi-tenant farm ERP',
-      seoDescription: 'How Rishi Gurung co-develops NAVFarm, a multi-tenant farm ERP where every tenant is provisioned with its own isolated data — Next.js, NestJS, Drizzle, MySQL and Redis — plus a voice assistant built on speech-to-text and an LLM.',
-      kicker: 'Case File · Exhibit B · NAVFarm',
-      headline: 'One roof, many farms',
-      lead: 'A farm ERP where one customer is a company — or several — running piggery, hatchery and shrimp at once. The subject co-develops the platform in a team of two, and the structure underneath it is what this file is about.',
-      filed: '2026 — ongoing',
-      caption: 'Fig. 1 — the NAVFarm Android app, as shown on navfarm.com: batch list and daily data entry.',
-      body: [
-        { p: 'NAVFarm is an ERP and operations platform for farm businesses. A single customer is not a single farm: it is a company, or several, running different kinds of operation — piggery, hatchery, shrimp — each with its own way of recording what happened today. The job is a redevelopment rather than a greenfield build: a system already in use, with data in it and people depending on it.' },
-        { p: 'The structural decision the platform rests on is that a tenant is provisioned, not filtered. Each one gets its own isolated data instead of sharing tables behind a tenant_id column. Beneath it sit companies and operational areas, and beneath those the lines of business. Almost every question the product answers — who may see this record, which company owns this animal, what “this month” means for a hatchery versus a shrimp pond — is answered by walking that hierarchy.' },
-        { p: 'Isolation is not free, and the file records where the bill lands. Provisioning becomes a first-class operation that has to succeed or roll back cleanly. Migrations fan out across every tenant and can partially fail. Anything platform-wide needs a deliberate answer rather than a GROUP BY. For a product whose customers are separate businesses, the desk regards it as the right trade.' },
-        { quote: '“A tenant is not a row.”' },
-        { p: 'Piggery, hatchery and shrimp are not three copies of one module with different labels. The working answer is a shared spine — tenancy, companies, operational areas, identity, reporting — with the domain-specific parts kept genuinely separate. An Nx monorepo keeps those boundaries visible in the dependency graph instead of in someone’s head.' },
-        { p: 'Day to day the subject owns major frontend and product workflows — master data, inventory, sales, batch creation, daily feed and activity entry, multi-tenant access, user and role management — across NestJS services, Next.js interfaces and the MySQL schema underneath. The job also covers code review, releases and deployments, and the server issues that come with running a live system.' },
-        { p: 'The subject also built the platform’s voice assistant. Speech is converted to text and an LLM parses the intent, so people on the farm can enter records and set reminders by speaking instead of typing.' },
-        { p: 'The figure shows the Android app as published on navfarm.com. Screens from customers’ live data are not entered in evidence.' }
-      ],
-      specs: [
-        ['Front-end', 'Next.js'],
-        ['Back-end', 'NestJS'],
-        ['Data', 'MySQL · Drizzle ORM · Redis'],
-        ['Repository', 'Nx monorepo'],
-        ['Tenancy', 'Provisioned · isolated per tenant'],
-        ['Voice', 'Speech-to-text · LLM intent parsing'],
-        ['Hosting', 'Windows · IIS'],
-        ['Role', 'Co-developer · team of two'],
-        ['Entered', '2026'],
-        ['Status', 'Ongoing']
-      ],
-      related: ['navcrm', 'jemero']
-    }
-  },
-  {
-    slug: 'jemero',
-    letter: 'C',
-    featured: true,
     client: 'Personal · Jemero',
-    source: 'a personal build — sample data',
+    source: 'jemero.com — sample data',
     title: 'Jemero',
     summary: 'A multi-tenant SaaS CRM where custom objects and fields are data, not code: a metadata model on PostgreSQL, real-time co-editing, email and calendar sync, workflow automation and a public API with webhooks. Personal project, pre-launch.',
     tags: ['Nuxt 4', 'Vue 3', 'Hono', 'Drizzle', 'PostgreSQL', 'Yjs'],
@@ -145,7 +59,7 @@ export const exhibits: Exhibit[] = [
     file: {
       seoTitle: 'Case File: Jemero — a CRM whose objects are data',
       seoDescription: 'Rishi Gurung’s pre-launch multi-tenant SaaS CRM: a metadata-driven data model on PostgreSQL, Yjs co-editing, email and calendar sync, workflow automation and a webhooks API, built on Nuxt 4, Hono and Drizzle.',
-      kicker: 'Case File · Exhibit C · Personal',
+      kicker: 'Case File · Exhibit A · Jemero',
       headline: 'The CRM that is mostly data',
       lead: 'Two multi-tenant systems hit the same wall from opposite sides. Jemero is the subject’s own answer to it: a multi-tenant SaaS CRM whose custom objects and fields are rows, not code.',
       filed: 'Pre-launch',
@@ -172,7 +86,95 @@ export const exhibits: Exhibit[] = [
         ['Role', 'Solo · personal'],
         ['Status', 'Pre-launch']
       ],
-      related: ['navcrm', 'navfarm']
+      related: ['navcrm', 'navfarm'],
+      visit: { href: 'https://jemero.com', label: 'Inspect the evidence — visit jemero.com →' }
+    }
+  },
+  {
+    slug: 'navcrm',
+    letter: 'B',
+    featured: true,
+    client: 'Prudence · NavCRM',
+    source: 'consultingprudence.com — product page',
+    title: 'NavCRM',
+    summary: 'A multi-tenant CRM built by the subject as its sole developer, from database design to the Android app: a NestJS and Drizzle REST API, a Next.js web app and a React Native app, with SSO, 2FA and role-based access. In internal production use.',
+    tags: ['NestJS', 'Next.js', 'React Native', 'MySQL', 'Drizzle', 'SSO · 2FA'],
+    year: '2026 — Now · Sole developer',
+    image: { src: '/images/projects/navcrm-dashboard.webp', alt: 'NavCRM web dashboard with sample data: lead, deal and won-deal counters, a sales pipeline funnel, sales channel and deal-stage charts, and a calendar with upcoming tasks.' },
+    file: {
+      seoTitle: 'Case File: NavCRM — a multi-tenant CRM, built alone',
+      seoDescription: 'How Rishi Gurung built NavCRM as its sole developer: a NestJS and Drizzle REST API, a Next.js web app and a React Native Android app, with tenant isolation, SSO, 2FA and a CI gate on every pull request.',
+      kicker: 'Case File · Exhibit B · NavCRM',
+      headline: 'One developer, three surfaces',
+      lead: 'A multi-tenant CRM with a REST API, a web app and an Android app, all built by one person. The subject started it as a prototype during an internship and has been its sole developer since. It is in internal production use.',
+      filed: '2026 — ongoing',
+      caption: 'Fig. 1 — the NavCRM web dashboard, as shown on the product’s public page. Sample data.',
+      body: [
+        { p: 'NavCRM is a multi-tenant CRM platform. The first prototype came out of a mobile internship between January and April 2026: backend APIs, web and mobile screens and login, built alone and revised from user feedback. From May 2026, as a Software Developer at Prudence Technology, the subject took it the rest of the way as its sole developer, from database design to the Android app.' },
+        { p: 'The system is three surfaces over one API: a NestJS REST backend on Drizzle ORM, a Next.js web app and a React Native Android app. The working parts are the ones a CRM lives on — leads, opportunities, tasks, meetings, notes, contacts, clients and complaint tickets — plus metadata-driven fields and a platform admin portal.' },
+        { p: 'Tenant isolation is the structural decision. Operators and tenants live in separate MySQL databases, so one customer’s records never share tables with another’s. On top of that sit role-based permissions, JWT authentication with SSO and two-factor sign-in, Socket.IO for real-time updates and Firebase for push notifications.' },
+        { quote: '“The API is the real product. A web page can be reloaded; a mobile build cannot.”' },
+        { p: 'Being the only developer changes what “done” means. Adding one field is an API change, a validation change, a web form, a mobile form and a migration, and nobody else is there to catch what it breaks. So the subject wrote test suites for the backend, the web app and the mobile app, and set up a CI gate that runs lint, build and tests on every pull request before anything merges.' },
+        { p: 'The figure is the dashboard as it appears on the product’s public page, with sample data. Screens from the live system are not entered in evidence: they carry real customer records.' }
+      ],
+      specs: [
+        ['Back-end', 'NestJS · Drizzle ORM'],
+        ['Web', 'Next.js'],
+        ['Mobile', 'React Native · Android'],
+        ['Data', 'MySQL · operator and tenant databases'],
+        ['Auth', 'JWT · SSO · 2FA · roles'],
+        ['Real-time', 'Socket.IO · Firebase push'],
+        ['Quality', 'Tests on all three surfaces · CI on every PR'],
+        ['Role', 'Sole developer'],
+        ['Entered', '2026'],
+        ['Status', 'In internal production use']
+      ],
+      related: ['jemero', 'navfarm'],
+      visit: { href: 'https://consultingprudence.com/navcrm', label: 'Inspect the evidence — NavCRM on consultingprudence.com →' }
+    }
+  },
+  {
+    slug: 'navfarm',
+    letter: 'C',
+    featured: true,
+    client: 'Prudence · NAVFarm platform',
+    source: 'the NAVFarm console — sample data',
+    title: 'NAVFarm',
+    summary: 'A farm ERP rebuilt as a multi-tenant platform: every tenant provisioned with its own isolated data, and piggery, hatchery and shrimp kept genuinely separate. Co-developed in a team of two, including a voice assistant that turns speech into records and reminders.',
+    tags: ['Next.js', 'NestJS', 'MySQL', 'Redis', 'Drizzle', 'LLM · speech-to-text'],
+    year: '2026 — Now · Team of two',
+    image: { src: '/images/projects/navfarm-dashboard.webp', alt: 'NAVFarm management console dashboard with sample figures: pigs to slaughter, average weight, cost of sales, gross margin and overheads, each shown for the month and year to date against budget.' },
+    file: {
+      seoTitle: 'Case File: NAVFarm — a multi-tenant farm ERP',
+      seoDescription: 'How Rishi Gurung co-develops NAVFarm, a multi-tenant farm ERP where every tenant is provisioned with its own isolated data — Next.js, NestJS, Drizzle, MySQL and Redis — plus a voice assistant built on speech-to-text and an LLM.',
+      kicker: 'Case File · Exhibit C · NAVFarm',
+      headline: 'One roof, many farms',
+      lead: 'A farm ERP where one customer is a company — or several — running piggery, hatchery and shrimp at once. The subject co-develops the platform in a team of two, and the structure underneath it is what this file is about.',
+      filed: '2026 — ongoing',
+      caption: 'Fig. 1 — the NAVFarm console dashboard. Farm names and figures replaced with sample data.',
+      body: [
+        { p: 'NAVFarm is an ERP and operations platform for farm businesses. A single customer is not a single farm: it is a company, or several, running different kinds of operation — piggery, hatchery, shrimp — each with its own way of recording what happened today. The job is a redevelopment rather than a greenfield build: a system already in use, with data in it and people depending on it.' },
+        { p: 'The structural decision the platform rests on is that a tenant is provisioned, not filtered. Each one gets its own isolated data instead of sharing tables behind a tenant_id column. Beneath it sit companies and operational areas, and beneath those the lines of business. Almost every question the product answers — who may see this record, which company owns this animal, what “this month” means for a hatchery versus a shrimp pond — is answered by walking that hierarchy.' },
+        { p: 'Isolation is not free, and the file records where the bill lands. Provisioning becomes a first-class operation that has to succeed or roll back cleanly. Migrations fan out across every tenant and can partially fail. Anything platform-wide needs a deliberate answer rather than a GROUP BY. For a product whose customers are separate businesses, the desk regards it as the right trade.' },
+        { quote: '“A tenant is not a row.”' },
+        { p: 'Piggery, hatchery and shrimp are not three copies of one module with different labels. The working answer is a shared spine — tenancy, companies, operational areas, identity, reporting — with the domain-specific parts kept genuinely separate. An Nx monorepo keeps those boundaries visible in the dependency graph instead of in someone’s head.' },
+        { p: 'Day to day the subject owns major frontend and product workflows — master data, inventory, sales, batch creation, daily feed and activity entry, multi-tenant access, user and role management — across NestJS services, Next.js interfaces and the MySQL schema underneath. The job also covers code review, releases and deployments, and the server issues that come with running a live system.' },
+        { p: 'The subject also built the platform’s voice assistant. Speech is converted to text and an LLM parses the intent, so people on the farm can enter records and set reminders by speaking instead of typing.' },
+        { p: 'The figure is the console dashboard with every farm name and figure replaced by sample data. Screens with customers’ live data are not entered in evidence.' }
+      ],
+      specs: [
+        ['Front-end', 'Next.js'],
+        ['Back-end', 'NestJS'],
+        ['Data', 'MySQL · Drizzle ORM · Redis'],
+        ['Repository', 'Nx monorepo'],
+        ['Tenancy', 'Provisioned · isolated per tenant'],
+        ['Voice', 'Speech-to-text · LLM intent parsing'],
+        ['Hosting', 'Windows · IIS'],
+        ['Role', 'Co-developer · team of two'],
+        ['Entered', '2026'],
+        ['Status', 'Ongoing']
+      ],
+      related: ['navcrm', 'jemero']
     }
   },
   {
