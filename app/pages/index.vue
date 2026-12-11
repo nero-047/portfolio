@@ -63,7 +63,8 @@ const stack = [
   ['OpenAI · LangChain', 'AI', 'Tool calling·speech-to-text', 'Comfortable'], ['Vitest · Jest · Playwright', 'TEST', 'Every PR', 'Comfortable'],
   ['Docker · GitHub Actions', 'CI', 'CI/CD', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·CDN', 'Comfortable'],
   ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['AWS', 'AWS', 'Academy courses', 'Coursework'],
-  ['Python · C++', 'PY', 'FastAPI·SIH', 'Working use']
+  ['Python · C++', 'PY', 'FastAPI·SIH', 'Working use'],
+  ['Java', 'JAVA', 'Self-study', 'Learning'], ['Spring Boot', 'SPRG', 'Self-study', 'Learning']
 ]
 
 const career = [
@@ -276,12 +277,12 @@ onBeforeUnmount(() => {
               <span class="lab__finding">
                 <span
                   class="badge rv-stampchild"
-                  :class="row[3] === 'Primary tool' ? 'badge--primary' : (i % 2 ? 'badge--l' : 'badge--r')"
+                  :class="row[3] === 'Primary tool' ? 'badge--primary' : row[3] === 'Learning' ? 'badge--learning' : (i % 2 ? 'badge--l' : 'badge--r')"
                 >{{ row[3] }}</span>
               </span>
             </div>
           </div>
-          <p class="lab__note">Findings record how often each tool appears in the work on file.</p>
+          <p class="lab__note">Findings record how often each tool appears in the work on file. Learning means study in progress, not production use.</p>
         </div>
       </section>
 
@@ -585,6 +586,7 @@ onBeforeUnmount(() => {
 .badge--primary { border-color: var(--rt-stamp); color: var(--rt-stamp); transform: rotate(-1.5deg); }
 .badge--r { transform: rotate(1deg); }
 .badge--l { transform: rotate(-1deg); }
+.badge--learning { border-style: dashed; color: var(--rt-ink-soft); }
 .lab__note { margin-top: 12px; font: 500 11px/1.5 var(--rt-gothic); letter-spacing: 0.04em; color: var(--rt-ink-soft); }
 @media (min-width: 640px) {
   .lab__head, .lab__row { display: grid; grid-template-columns: 2.4fr 1fr 1fr 1.3fr; }
