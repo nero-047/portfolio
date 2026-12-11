@@ -73,7 +73,7 @@ usePageSeo({
             </div>
             <div class="cf-related">
               <p class="cf-related__label">Related exhibits</p>
-              <NuxtLink v-for="item in related" :key="item.slug" class="link-pencil cf-related__link" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} — {{ item.title }}</NuxtLink>
+              <NuxtLink v-for="item in related" :key="item.slug" class="link-pencil cf-related__link" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} · {{ item.title }}</NuxtLink>
             </div>
           </aside>
         </div>

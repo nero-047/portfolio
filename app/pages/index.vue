@@ -10,7 +10,7 @@ definePageMeta({ viewTransition: { enabled: true, toTypes: ['nav-back'] } })
 
 usePageSeo({
   title: 'Rishi Gurung - Software Engineer, Delhi',
-  description: 'Rishi Gurung is a Delhi software engineer with over a year of full-stack work: sole developer of NavCRM, a multi-tenant CRM in internal production use, across a NestJS API, a Next.js web app and a React Native Android app.',
+  description: 'Rishi Gurung, software engineer in Delhi. Sole developer of NavCRM, a multi-tenant CRM in internal production use (NestJS API, Next.js web app, React Native Android app), and co-developer of the NAVFarm farm ERP.',
   path: '/', suffix: false, jsonLd: [personLd, websiteLd]
 })
 
@@ -30,10 +30,10 @@ function onScroll() {
   active.value = current
 }
 
-// Case No. 047 is the handle (nero-047 / 047nero); the other three are from the résumé.
+// Proof first, all from the résumé: the four numbers a recruiter should leave with.
 const facts = [
-  ['No. 047', 'Edition · first printing'], ['1 dev', 'NavCRM · API, web and Android'],
-  ['Top 3%', 'SIH ’23 grand finalist'], ['3 surfaces', 'Backend · web · mobile']
+  ['Sole dev', 'NavCRM · API, web and Android'], ['2 platforms', 'Multi-tenant · in production use'],
+  ['Top 3%', 'SIH 2023 · of 44,000+ teams'], ['6.5s → <3s', 'navfarm.com average load']
 ]
 
 const featured = exhibits.filter(e => e.featured)
@@ -62,21 +62,21 @@ const stack = [
   ['JWT · SSO · 2FA · RBAC', 'SEC', 'Tenant isolation', 'Comfortable'], ['Socket.IO', 'WS', 'Real-time', 'Comfortable'],
   ['OpenAI · LangChain', 'AI', 'Tool calling·speech-to-text', 'Comfortable'], ['Vitest · Jest · Playwright', 'TEST', 'Every PR', 'Comfortable'],
   ['Docker · GitHub Actions', 'CI', 'CI/CD', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·CDN', 'Comfortable'],
-  ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['AWS', 'AWS', 'Academy·certified', 'Certified'],
-  ['Python · C++', 'PY', 'FastAPI·SIH', 'Trace amount']
+  ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['AWS', 'AWS', 'Academy courses', 'Coursework'],
+  ['Python · C++', 'PY', 'FastAPI·SIH', 'Working use']
 ]
 
 const career = [
-  ['May 2026 — Now', 'Software Developer', 'Prudence Technology', 'Sole developer of NavCRM: a NestJS and Drizzle API, a Next.js web app and a React Native Android app, with separate operator and tenant databases, SSO, 2FA, tests and a CI gate on every pull request. Also co-develops NAVFarm in a team of two, including its voice assistant, and handles code review, releases and deployments.'],
-  ['Jan — Apr 2026', 'Intern — Mobile App Developer', 'Prudence Technology', 'Built the first NavCRM prototype alone — APIs, web and mobile screens, login — and revised it from user feedback. Also built consultingprudence.com and its booking chatbot on the OpenAI API.'],
-  ['Oct — Dec 2025', 'Contract Web Developer', 'NAVFarm', 'Rebuilt navfarm.com from a static HTML export and cut its average load time from about 6.5s to under 3s, plus an ROI calculator and lead forms.'],
-  ['2022 — 2026', 'B.Tech, Computer Science & Engineering', 'Chandigarh Engineering College (CGC Landran)', 'The schooling behind the file. Entered along the way: Smart India Hackathon 2023 grand finalist (about the top 3% of 44,000+ teams), 1st place in the Coding Blocks Web Development Competition 2022, and AWS Academy certificates in Cloud Foundations and Data Engineering.']
+  ['May 2026 – Now', 'Software Developer', 'Prudence Technology', 'Sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS and Drizzle API, Next.js web app, React Native Android app, separate operator and tenant databases, SSO, 2FA and role-based access. Wrote the test suites for all three and a CI gate that runs lint, build and tests on every pull request. Co-develops NAVFarm in a team of two and built its voice assistant. Owns code review, releases and deployments.'],
+  ['Jan – Apr 2026', 'Mobile App Developer Intern', 'Prudence Technology', 'Built the first NavCRM prototype alone (APIs, web and mobile screens, login) and revised it from user feedback. Built consultingprudence.com and its booking chatbot on the OpenAI API, with tool calling and LangChain.'],
+  ['Oct – Dec 2025', 'Contract Web Developer', 'NAVFarm', 'Rebuilt navfarm.com solo from a static HTML export. Cut average load time from about 6.5s to under 3s with a Cloudflare CDN, caching and lazy loading. Added an ROI calculator and lead forms that write to Google Sheets.'],
+  ['2022 – 2026', 'B.Tech, Computer Science & Engineering', 'Chandigarh Engineering College (CGC Landran)', 'Smart India Hackathon 2023 grand finalist, about the top 3% of 44,000+ teams. 1st place, Coding Blocks Web Development Competition 2022. AWS Academy certificates in Cloud Foundations and Data Engineering.']
 ]
 
 const desk = [
-  { label: 'Direct line', value: email, href: `mailto:${email}`, note: 'For roles, contracts, and the occasional good argument about multi-tenancy.' },
+  { label: 'Direct line', value: email, href: `mailto:${email}`, note: 'For roles, contracts and questions about the work.' },
   { label: 'The Desk', value: 'Delhi, India', note: 'IST · UTC+5:30.' },
-  { label: 'Availability', value: 'Open to interesting work', note: 'Working full-time at Prudence Technology, and open to interesting software-engineering opportunities.' }
+  { label: 'Availability', value: 'Open to engineering roles', note: 'Full-time at Prudence Technology. Open to software engineering roles across backend, full-stack and platform work.' }
 ]
 
 onMounted(() => {
@@ -155,9 +155,9 @@ onBeforeUnmount(() => {
           <div class="front__kicker"><span>Front Page</span><span>Filed under: Open Investigations</span></div>
           <div class="front__grid">
             <div>
-              <span class="front__case rv rv-settle">Case No. 047 — Findings Published</span>
-              <h2 class="front__title rv rv-settle" :style="delay(60)">A Delhi software engineer who builds multi-tenant platforms — <em>front to back.</em></h2>
-              <p class="front__lead rv rv-settle" :style="delay(140)">Over a year of full-stack work: Rishi Gurung is the sole developer of NavCRM, a multi-tenant CRM in internal production use, and co-develops NAVFarm at Prudence Technology — backend, web and mobile, all the way to the server.</p>
+              <span class="front__case rv rv-settle">Case No. 047 · Findings Published</span>
+              <h2 class="front__title rv rv-settle" :style="delay(60)">Delhi engineer builds a multi-tenant CRM alone, <em>from database to Android app.</em></h2>
+              <p class="front__lead rv rv-settle" :style="delay(140)">Rishi Gurung, Software Developer at Prudence Technology, is the sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS API, Next.js web app and React Native Android app, with tests and a CI gate on every pull request. On the same desk: NAVFarm, a multi-tenant farm ERP co-developed in a team of two.</p>
               <p class="front__by rv rv-settle" :style="delay(200)">By <b>The Investigation Desk</b>  ·  Reporting from Delhi, between NAVFarm and NavCRM</p>
               <div class="front__actions rv rv-settle" :style="delay(260)">
                 <a class="btn btn--lg" href="#work">Read the work →</a>
@@ -176,8 +176,8 @@ onBeforeUnmount(() => {
               </div>
               <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> Rishi Gurung, software engineer, New Delhi.</p>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
-                <p>Rishi works across backend, web and mobile, mostly on existing systems: multi-tenant platforms, the APIs behind them, the interfaces on top, and the deployment path that puts them in front of people.</p>
-                <p>The preferred move is tracing a problem across all of those layers and finding the simplest useful change. The record runs from a contract and an internship to Prudence Technology — where the subject built NavCRM alone and now co-develops NAVFarm.</p>
+                <p>Rishi works across backend, web and mobile on multi-tenant platforms: the data model, the APIs, the interfaces on top and the deployment path that puts them in front of users.</p>
+                <p>The working method: trace a problem through every layer, then make the smallest change that fixes it. The record runs from a contract job and an internship to Prudence Technology, where the subject built NavCRM alone and now co-develops NAVFarm.</p>
               </div>
             </div>
           </div>
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
             <span class="also__label">Also on file</span>
             <ul class="also__list">
               <li v-for="item in alsoOnFile" :key="item.slug">
-                <NuxtLink class="link-pencil" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} — {{ item.title }}</NuxtLink>
+                <NuxtLink class="link-pencil" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} · {{ item.title }}</NuxtLink>
                 <span class="also__year">{{ item.year }}</span>
               </li>
             </ul>
@@ -278,7 +278,7 @@ onBeforeUnmount(() => {
               </span>
             </div>
           </div>
-          <p class="lab__note">Findings are illustrative — what Rishi reaches for day to day, not a ranking.</p>
+          <p class="lab__note">Findings record how often each tool is used in the work on file, not a ranking of skill.</p>
         </div>
       </section>
 
@@ -307,11 +307,11 @@ onBeforeUnmount(() => {
       <!-- Contact -->
       <section id="contact" class="sec sec--contact">
         <div class="wrap-rt">
-          <RtSectionHead kicker="Contact" title="Letters & Commissions" meta="The desk is open — 2026" />
+          <RtSectionHead kicker="Contact" title="Letters & Commissions" meta="The desk is open · 2026" />
           <div class="letters rv rv-settle">
             <div class="letters__form">
               <h3>Put it in writing</h3>
-              <p class="letters__intro">A project in mind, a role to fill, or just a good question - send it through and Rishi will get back to you.</p>
+              <p class="letters__intro">A role to fill, a project in mind or a question about the work. Send it here and Rishi will reply.</p>
               <form :action="`mailto:${email}`" method="post" enctype="text/plain">
                 <div class="letters__pair">
                   <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" placeholder="Jane Doe" required></div>
@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
       <div class="wrap-rt">
         <div class="foot__name">Rishi Gurung</div>
         <div class="foot__grid">
-          <div><p class="foot__about">A software engineer in Delhi, India. Building and maintaining multi-tenant platforms at Prudence Technology — NAVFarm and NavCRM — across backend, web and mobile. This broadsheet is hand-set in Caslon and Franklin.</p></div>
+          <div><p class="foot__about">A software engineer in Delhi, India. Builds and runs multi-tenant platforms at Prudence Technology, NavCRM and NAVFarm, across backend, web and mobile. This broadsheet is set in Caslon and Franklin.</p></div>
           <div>
             <h4>Sections</h4>
             <a class="link-pencil-bright" href="#work">Selected Works</a>
@@ -374,7 +374,7 @@ onBeforeUnmount(() => {
           <div class="foot__icons">
             <a :href="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.github" /></svg></a>
             <a :href="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.linkedin" /></svg></a>
-            <button class="foot__print" type="button" title="Reopen the case" aria-label="Reopen the case — replay the intro" @click="replayIntro"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" /><path :d="icons.fingerprint" /></svg></button>
+            <button class="foot__print" type="button" title="Reopen the case" aria-label="Reopen the case: replay the intro" @click="replayIntro"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" /><path :d="icons.fingerprint" /></svg></button>
           </div>
         </div>
       </div>

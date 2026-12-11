@@ -24,10 +24,10 @@ export const site = {
   xHandle: '@047nero'
 } as const
 
-/** Open Graph / Twitter card. 1200×630 composition built from the real F1-75 poster. */
+/** Open Graph / Twitter card. 1200×630 broadsheet front page with the halftone portrait. */
 export const social = {
   image: '/images/social/card.png',
-  alt: 'nero. — Rishi Gurung, software engineer. A Ferrari F1-75 rendered in three-quarter view on a warm paper background.',
+  alt: 'The Rishi Gurung Times: Rishi Gurung, Software Engineer at Prudence Technology. Builds a multi-tenant CRM alone, from database to Android app. Halftone portrait in a dark suit.',
   width: 1200,
   height: 630
 } as const

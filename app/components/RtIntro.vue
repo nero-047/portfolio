@@ -122,7 +122,7 @@ function finish() {
   }, 460)
 }
 
-// Hunt: the glass trails the pointer; idle for 3s and it drifts to the notice on its own.
+// Hunt: the glass trails the pointer; idle for 1.2s and it drifts to the notice on its own.
 // Holding it near the centre for 250ms (after a moment's grace) locks on.
 let target = { x: 0, y: 0 }
 let lastMove = 0
@@ -135,9 +135,9 @@ function hunt() {
   lastMove = start
   let heldSince = 0
   const tick = (now: number) => {
-    if (now - lastMove > 3000) {
-      target.x += (0 - target.x) * 0.02
-      target.y += (0 - target.y) * 0.02
+    if (now - lastMove > 1200) {
+      target.x += (0 - target.x) * 0.05
+      target.y += (0 - target.y) * 0.05
     }
     pose.x += (target.x - pose.x) * 0.12
     pose.y += (target.y - pose.y) * 0.12
@@ -160,7 +160,7 @@ function lock() {
   const tick = (now: number) => {
     if (!t0) t0 = now
     const snap = 1 - (1 - Math.min(1, (now - t0) / 320)) ** 3
-    const run = Math.min(1, (now - t0 - 320) / 3400)
+    const run = Math.min(1, (now - t0 - 320) / 2400)
     pose = { x: from.x * (1 - snap), y: from.y * (1 - snap), r: -10 + 12 * snap, p: run > 0 ? 0.48 + 0.52 * run : pose.p }
     apply(frame(geo, pose.x, pose.y, pose.r, pose.p, false))
     if (run >= 1) return void setTimeout(finish, 320)
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
         <div ref="stamp" class="fm-stampmove" style="opacity: 0"><div class="fm-stamp">Identified</div></div>
       </div>
     </div>
-    <div ref="hint" class="fm-hint">{{ coarse ? 'Drag the glass — find the subject' : 'Take the glass — find the subject' }}</div>
+    <div ref="hint" class="fm-hint">{{ coarse ? 'Drag the glass to find the subject' : 'Take the glass to find the subject' }}</div>
     <button class="fm-skip" type="button" @click="finish">Skip intro →</button>
   </div>
 </template>

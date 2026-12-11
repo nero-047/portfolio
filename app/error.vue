@@ -4,8 +4,8 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 const is404 = computed(() => props.error.statusCode === 404)
 useSeoMeta({
-  title: is404.value ? 'Missing Person — 404 | Rishi Gurung' : 'Stop the Presses | Rishi Gurung',
-  description: is404.value ? 'The page you’re after has vanished without a trace.' : 'Something went wrong at the print works.',
+  title: is404.value ? 'Missing Person: 404 | Rishi Gurung' : 'Stop the Presses | Rishi Gurung',
+  description: is404.value ? 'This page has vanished without a trace.' : 'Something went wrong at the print works.',
   robots: 'noindex'
 })
 </script>
@@ -26,8 +26,8 @@ useSeoMeta({
           </div>
           <p class="notice__body">
             {{ is404
-              ? 'The page you’re after has vanished without a trace — no witnesses, no forwarding address. The subject, however, remains at large and fully employable.'
-              : 'Something jammed at the print works. The edition will be back on the stands shortly — try the front page in the meantime.' }}
+              ? 'This page has vanished without a trace. No witnesses, no forwarding address. The subject remains at large and available for interview.'
+              : 'Something jammed at the print works. The edition will be back on the stands shortly; the front page is still running.' }}
           </p>
           <a class="notice__cta" href="/" @click.prevent="clearError({ redirect: '/' })">Return to the case →</a>
         </div>
