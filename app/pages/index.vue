@@ -10,7 +10,7 @@ definePageMeta({ viewTransition: { enabled: true, toTypes: ['nav-back'] } })
 
 usePageSeo({
   title: 'Rishi Gurung - Software Engineer, Delhi',
-  description: 'Rishi Gurung is a Delhi software engineer building and maintaining multi-tenant platforms — NestJS, Next.js, React Native and MySQL — across backend, web and mobile.',
+  description: 'Rishi Gurung is a Delhi software engineer with over a year of full-stack work: sole developer of NavCRM, a multi-tenant CRM in internal production use, across a NestJS API, a Next.js web app and a React Native Android app.',
   path: '/', suffix: false, jsonLd: [personLd, websiteLd]
 })
 
@@ -30,13 +30,16 @@ function onScroll() {
   active.value = current
 }
 
-// Case No. 047 is the handle (nero-047 / 047nero); 34 and SIH '23 are from the résumé.
+// Case No. 047 is the handle (nero-047 / 047nero); the other three are from the résumé.
 const facts = [
-  ['No. 047', 'Edition · first printing'], ['34', 'Paid client jobs · 2023–24'],
-  ['SIH ’23', 'Grand finalist'], ['Late Final', 'Ships when it’s ready']
+  ['No. 047', 'Edition · first printing'], ['1 dev', 'NavCRM · API, web and Android'],
+  ['Top 3%', 'SIH ’23 grand finalist'], ['3 surfaces', 'Backend · web · mobile']
 ]
 
-const [lead, ...exhibitGrid] = exhibits as [Exhibit, ...Exhibit[]]
+const featured = exhibits.filter(e => e.featured)
+const [lead, ...exhibitGrid] = featured as [Exhibit, ...Exhibit[]]
+// Smaller exhibits: listed in one line under the grid, each keeping its case file.
+const alsoOnFile = exhibits.filter(e => !e.featured)
 const delay = (ms: number) => (ms ? { '--rv-delay': `${ms}ms` } : undefined)
 // Shared with the case file's figure, so the print morphs between the two pages.
 const printTransition = (slug: string) => ({ viewTransitionName: `exhibit-${slug}`, viewTransitionClass: 'morph' })
@@ -53,19 +56,21 @@ let stopDateline = () => {}
 const stack = [
   ['TypeScript', 'TS', 'Most days', 'Primary tool'], ['Next.js', 'NEXT', 'Most days', 'Primary tool'],
   ['NestJS', 'NEST', 'Most days', 'Primary tool'], ['MySQL', 'SQL', 'Most days', 'Primary tool'],
-  ['React Native', 'RN', 'In projects', 'Comfortable'], ['Drizzle ORM', 'DRZ', 'In projects', 'Comfortable'],
-  ['Redis', 'RDS', 'In projects', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·Workers', 'Comfortable'],
-  ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['Nuxt + Hono', 'NUXT', 'Side projects', 'In training'],
-  ['AWS', 'AWS', 'Academy·certified', 'In training'], ['Flutter', 'FLT', 'Now and then', 'Trace amount'],
-  ['Python', 'PY', 'FastAPI·SIH', 'Trace amount']
+  ['React Native', 'RN', 'NavCRM Android', 'Comfortable'], ['Drizzle ORM', 'DRZ', 'In projects', 'Comfortable'],
+  ['Nuxt 4 + Vue 3', 'NUXT', 'Jemero', 'Comfortable'], ['Hono', 'HONO', 'Jemero', 'Comfortable'],
+  ['PostgreSQL', 'PG', 'JSONB·partitions·FTS', 'Comfortable'], ['Redis', 'RDS', 'In projects', 'Comfortable'],
+  ['JWT · SSO · 2FA · RBAC', 'SEC', 'Tenant isolation', 'Comfortable'], ['Socket.IO', 'WS', 'Real-time', 'Comfortable'],
+  ['OpenAI · LangChain', 'AI', 'Tool calling·speech-to-text', 'Comfortable'], ['Vitest · Jest · Playwright', 'TEST', 'Every PR', 'Comfortable'],
+  ['Docker · GitHub Actions', 'CI', 'CI/CD', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·CDN', 'Comfortable'],
+  ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['AWS', 'AWS', 'Academy·certified', 'Certified'],
+  ['Python · C++', 'PY', 'FastAPI·SIH', 'Trace amount']
 ]
 
 const career = [
-  ['May 2026 — Now', 'Software Developer', 'Prudence Technology', 'Observed daily on two platforms: co-developing NAVFarm in a team of two — master data, inventory, sales, batches, daily feed, multi-tenant access, roles — and maintaining NavCRM across web and mobile. Also handles integration, deployments and server troubleshooting for both.'],
-  ['Jan — Apr 2026', 'Intern — Mobile App Developer', 'Prudence Technology', 'Nominally a mobile internship. Left behind: consultingprudence.com with its booking chatbot, the core of NavCRM’s multi-tenant web and backend, and the APIs behind its React Native app.'],
-  ['Oct — Dec 2025', 'Contract Web Developer', 'NAVFarm', 'Built navfarm.com alone inside an existing WordPress environment, and cut its average load time from around 6.0s to 3.2s.'],
-  ['2023 — 2024', 'Freelance Developer', 'PYB247', 'First recorded appearance. Thirty-four paid client projects — web, mobile, e-commerce, Shopify customisation and interactive JavaScript — each taken from requirements to delivery.'],
-  ['2022 — 2026', 'B.Tech, Computer Science & Engineering', 'Chandigarh Engineering College (CGC Landran)', 'The schooling behind the file. Entered along the way: Smart India Hackathon grand finalist (2023), and AWS Academy certificates in Cloud Foundations and Data Engineering.']
+  ['May 2026 — Now', 'Software Developer', 'Prudence Technology', 'Sole developer of NavCRM: a NestJS and Drizzle API, a Next.js web app and a React Native Android app, with separate operator and tenant databases, SSO, 2FA, tests and a CI gate on every pull request. Also co-develops NAVFarm in a team of two, including its voice assistant, and handles code review, releases and deployments.'],
+  ['Jan — Apr 2026', 'Intern — Mobile App Developer', 'Prudence Technology', 'Built the first NavCRM prototype alone — APIs, web and mobile screens, login — and revised it from user feedback. Also built consultingprudence.com and its booking chatbot on the OpenAI API.'],
+  ['Oct — Dec 2025', 'Contract Web Developer', 'NAVFarm', 'Rebuilt navfarm.com from a static HTML export and cut its average load time from about 6.5s to under 3s, plus an ROI calculator and lead forms.'],
+  ['2022 — 2026', 'B.Tech, Computer Science & Engineering', 'Chandigarh Engineering College (CGC Landran)', 'The schooling behind the file. Entered along the way: Smart India Hackathon 2023 grand finalist (about the top 3% of 44,000+ teams), 1st place in the Coding Blocks Web Development Competition 2022, and AWS Academy certificates in Cloud Foundations and Data Engineering.']
 ]
 
 const desk = [
@@ -118,10 +123,10 @@ onBeforeUnmount(() => {
           <a class="navbar__brand" href="#top">Rishi Gurung</a>
           <div class="navbar__desk">
             <a v-for="item in nav" :key="item.href" class="navbar__link" :class="{ 'is-active': active === item.href }" :href="item.href">{{ item.label }}</a>
-            <a class="btn btn--sm" href="#contact">Hire Rishi</a>
+            <a class="btn btn--sm" href="#contact">Get in touch</a>
           </div>
           <div class="navbar__mob">
-            <a class="btn btn--sm navbar__hire" href="#contact">Hire Rishi</a>
+            <a class="btn btn--sm navbar__hire" href="#contact">Get in touch</a>
             <button type="button" class="burger" :class="{ 'is-open': menuOpen }" :aria-label="menuOpen ? 'Close menu' : 'Open menu'" :aria-expanded="menuOpen" aria-controls="rt-menu" @click="menuOpen = !menuOpen">
               <span /><span /><span />
             </button>
@@ -133,7 +138,7 @@ onBeforeUnmount(() => {
               <span>{{ item.label }}</span>
               <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.arrow" /></svg>
             </a>
-            <div class="menu__cta"><a class="btn btn--md" href="#contact" @click="menuOpen = false">Hire Rishi →</a></div>
+            <div class="menu__cta"><a class="btn btn--md" href="#contact" @click="menuOpen = false">Get in touch →</a></div>
             <div class="menu__meta">
               <span>Delhi, IN</span>
               <span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.github" /></svg><a :href="github" target="_blank" rel="noopener noreferrer">github.com/nero-047</a></span>
@@ -151,8 +156,8 @@ onBeforeUnmount(() => {
           <div class="front__grid">
             <div>
               <span class="front__case rv rv-settle">Case No. 047 — Findings Published</span>
-              <h2 class="front__title rv rv-settle" :style="delay(60)">A Delhi software engineer who likes finishing things — <em>front to back.</em></h2>
-              <p class="front__lead rv rv-settle" :style="delay(140)">Three years in: Rishi Gurung builds and maintains multi-tenant platforms at Prudence Technology — backend, web and mobile, all the way to the server.</p>
+              <h2 class="front__title rv rv-settle" :style="delay(60)">A Delhi software engineer who builds multi-tenant platforms — <em>front to back.</em></h2>
+              <p class="front__lead rv rv-settle" :style="delay(140)">Over a year of full-stack work: Rishi Gurung is the sole developer of NavCRM, a multi-tenant CRM in internal production use, and co-develops NAVFarm at Prudence Technology — backend, web and mobile, all the way to the server.</p>
               <p class="front__by rv rv-settle" :style="delay(200)">By <b>The Investigation Desk</b>  ·  Reporting from Delhi, between NAVFarm and NavCRM</p>
               <div class="front__actions rv rv-settle" :style="delay(260)">
                 <a class="btn btn--lg" href="#work">Read the work →</a>
@@ -172,7 +177,7 @@ onBeforeUnmount(() => {
               <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> nobody. Photograph withheld at the subject’s request.</p>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
                 <p>Rishi works across backend, web and mobile, mostly on existing systems: multi-tenant platforms, the APIs behind them, the interfaces on top, and the deployment path that puts them in front of people.</p>
-                <p>The preferred move is tracing a problem across all of those layers and finding the simplest useful change. The record runs from thirty-four freelance jobs, through a contract and an internship, to Prudence Technology — where the subject now co-develops NAVFarm and maintains NavCRM.</p>
+                <p>The preferred move is tracing a problem across all of those layers and finding the simplest useful change. The record runs from a contract and an internship to Prudence Technology — where the subject built NavCRM alone and now co-develops NAVFarm.</p>
               </div>
             </div>
           </div>
@@ -183,7 +188,7 @@ onBeforeUnmount(() => {
       <!-- Selected works -->
       <section id="work" class="sec">
         <div class="wrap-rt">
-          <RtSectionHead kicker="The Evidence" title="Selected Works" meta="Exhibits A – G · Entered 2023 – Now" />
+          <RtSectionHead kicker="The Evidence" title="Selected Works" meta="Exhibits A – D · Entered 2023 – Now" />
 
           <article :id="`exhibit-${lead.slug}`" class="ex ex--lead">
             <div class="ex__media rv rv-develop">
@@ -242,6 +247,16 @@ onBeforeUnmount(() => {
               </div>
             </article>
           </div>
+
+          <div class="also rv rv-settle">
+            <span class="also__label">Also on file</span>
+            <ul class="also__list">
+              <li v-for="item in alsoOnFile" :key="item.slug">
+                <NuxtLink class="link-pencil" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} — {{ item.title }}</NuxtLink>
+                <span class="also__year">{{ item.year }}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -284,7 +299,7 @@ onBeforeUnmount(() => {
       <!-- Contact -->
       <section id="contact" class="sec sec--contact">
         <div class="wrap-rt">
-          <RtSectionHead kicker="Submit a Tip" title="Letters & Commissions" meta="The desk is open — 2026" />
+          <RtSectionHead kicker="Contact" title="Letters & Commissions" meta="The desk is open — 2026" />
           <div class="letters rv rv-settle">
             <div class="letters__form">
               <h3>Put it in writing</h3>
@@ -518,6 +533,10 @@ onBeforeUnmount(() => {
   .ex--card:nth-child(3n) { border-right: 0; padding-right: 0; }
 }
 .ex__frame-wrap { margin-top: 16px; }
+.also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; border-top: 2px solid var(--rt-ink); padding-top: 16px; }
+.also__label { font: 700 12px/1.5 var(--rt-gothic); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rt-stamp); }
+.also__list { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; font: 400 16px/1.5 var(--rt-text); }
+.also__year { margin-left: 8px; font: 400 12px/1.5 var(--rt-mono); color: var(--rt-ink-soft); }
 
 .frame__screen { height: 176px; }
 .frame__screen--lead { height: auto; aspect-ratio: 16 / 9; }
