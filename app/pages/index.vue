@@ -171,10 +171,13 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div class="front__aside">
-              <div class="portrait rv rv-develop" :style="delay(180)">
-                <img src="/images/rishi-gurung-hero.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="900" decoding="async" fetchpriority="high">
-              </div>
-              <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> Rishi Gurung, software engineer, New Delhi.</p>
+              <figure class="lead-photo">
+                <div class="portrait rv rv-develop" :style="delay(180)">
+                  <img src="/images/rishi-gurung-hero.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="900" decoding="async" fetchpriority="high">
+                </div>
+                <p class="lead-photo__credit rv rv-settle" :style="delay(220)">Photograph courtesy of the subject</p>
+                <figcaption class="lead-photo__cap rv rv-settle" :style="delay(240)"><b>Rishi Gurung</b>, software engineer, New Delhi.</figcaption>
+              </figure>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
                 <p>Rishi designs the data model and API of a multi-tenant platform, builds the web and mobile screens on top of it, and ships it to the server.</p>
                 <p>The working method: trace a problem through every layer, then make the smallest change that fixes it. The record runs from a contract job and an internship to Prudence Technology, where the subject built NavCRM alone and now co-develops NAVFarm.</p>
@@ -481,10 +484,12 @@ onBeforeUnmount(() => {
 @media (min-width: 940px) {
   .front__aside { border-top: 0; border-left: 1px solid var(--rt-ink-25); padding: 0 0 0 34px; }
 }
-.portrait { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-.front__caption { margin-top: 8px; font: 500 11px/1.4 var(--rt-gothic); letter-spacing: 0.04em; color: var(--rt-ink-soft); }
-.front__caption b { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rt-ink); }
+.lead-photo { margin: 0; max-width: 440px; }
+.portrait { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border: 1px solid var(--rt-ink); outline: 1px solid var(--rt-ink-25); outline-offset: 3px; background: var(--rt-paper); }
+.lead-photo__credit { margin-top: 9px; text-align: right; font: 600 9.5px/1.3 var(--rt-gothic); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rt-ink-soft); }
+.lead-photo__cap { margin-top: 5px; padding-bottom: 10px; border-bottom: 1px solid var(--rt-ink-25); font: italic 400 14px/1.45 var(--rt-text); color: var(--rt-ink-soft); }
+.lead-photo__cap b { font-style: normal; font-weight: 700; color: var(--rt-ink); }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; image-rendering: auto; }
 .front__copy { margin-top: 18px; font: 400 16px/1.6 var(--rt-text); hyphens: auto; text-align: justify; }
 .front__copy p { margin-bottom: 12px; }
 .rule-4 { margin: 0; height: 0; border: 0; border-top: 4px solid var(--rt-ink); }
