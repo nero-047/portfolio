@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="front__aside">
               <div class="portrait rv rv-develop" :style="delay(180)">
-                <img src="/images/rishi-gurung.webp" alt="Rishi Gurung, in a dark suit and tie, wearing round wire-rimmed glasses" width="720" height="720" decoding="async" fetchpriority="high">
+                <img src="/images/rishi-gurung-hero.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="900" decoding="async" fetchpriority="high">
               </div>
               <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> Rishi Gurung, software engineer, New Delhi.</p>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
@@ -294,12 +294,6 @@ onBeforeUnmount(() => {
                 <div class="ledger__body">{{ row[3] }}</div>
               </div>
             </div>
-            <figure class="feature rv rv-develop">
-              <div class="feature__frame">
-                <img src="/images/rishi-gurung-colonnade.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="960" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="front__caption"><b>Pictured:</b> Rishi Gurung, full length.</figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -487,7 +481,7 @@ onBeforeUnmount(() => {
 @media (min-width: 940px) {
   .front__aside { border-top: 0; border-left: 1px solid var(--rt-ink-25); padding: 0 0 0 34px; }
 }
-.portrait { position: relative; aspect-ratio: 1; width: 100%; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
+.portrait { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .front__caption { margin-top: 8px; font: 500 11px/1.4 var(--rt-gothic); letter-spacing: 0.04em; color: var(--rt-ink-soft); }
 .front__caption b { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rt-ink); }
@@ -603,13 +597,6 @@ onBeforeUnmount(() => {
 /* Career ledger */
 .ledger { border-top: 2px solid var(--rt-ink); }
 .career { display: grid; gap: 34px; }
-.feature { margin: 0; max-width: 420px; }
-.feature__frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
-.feature__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-@media (min-width: 940px) {
-  .career { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
-  .feature { position: sticky; top: 96px; }
-}
 .ledger__row { display: grid; grid-template-columns: 1fr; align-items: baseline; gap: 6px; border-bottom: 1px solid var(--rt-ink-25); padding: 22px 4px; }
 @media (min-width: 600px) { .ledger__row { grid-template-columns: 170px 1fr 0.9fr; gap: 24px; } }
 .ledger__date { font: 400 13px/1.5 var(--rt-mono); color: var(--rt-ink-soft); }
