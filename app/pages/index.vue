@@ -16,7 +16,7 @@ usePageSeo({
 
 const { email, github, linkedin, x } = site
 
-const nav = [{ href: '#work', label: 'Work' }, { href: '#stack', label: 'Stack' }, { href: '#contact', label: 'Contact' }]
+const nav = [{ href: '#work', label: 'Work' }, { href: '#stack', label: 'Stack' }, { href: '#career', label: 'Career' }, { href: '#contact', label: 'Contact' }]
 const menuOpen = ref(false)
 // Scroll-spy: underline the nav link for the section currently under the sticky bar.
 const active = ref('')
@@ -353,6 +353,7 @@ onBeforeUnmount(() => {
             <h4>Sections</h4>
             <a class="link-pencil-bright" href="#work">Selected Works</a>
             <a class="link-pencil-bright" href="#stack">The Stack</a>
+            <a class="link-pencil-bright" href="#career">Career</a>
             <a class="link-pencil-bright" href="#contact">Contact</a>
           </div>
           <div>
