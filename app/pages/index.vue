@@ -484,7 +484,7 @@ onBeforeUnmount(() => {
 @media (min-width: 940px) {
   .front__aside { border-top: 0; border-left: 1px solid var(--rt-ink-25); padding: 0 0 0 34px; }
 }
-.lead-photo { margin: 0; max-width: 440px; }
+.lead-photo { margin: 0; }
 .portrait { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border: 1px solid var(--rt-ink); outline: 1px solid var(--rt-ink-25); outline-offset: 3px; background: var(--rt-paper); }
 .lead-photo__credit { margin-top: 9px; text-align: right; font: 600 9.5px/1.3 var(--rt-gothic); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rt-ink-soft); }
 .lead-photo__cap { margin-top: 5px; padding-bottom: 10px; border-bottom: 1px solid var(--rt-ink-25); font: italic 400 14px/1.45 var(--rt-text); color: var(--rt-ink-soft); }
