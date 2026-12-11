@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
             <div class="front__aside">
               <figure class="lead-photo">
                 <div class="portrait rv rv-develop" :style="delay(180)">
-                  <img src="/images/rishi-gurung-hero.webp" alt="Rishi Gurung standing full length by a white colonnade on a checkered floor, in a short-sleeved shirt, jeans and white sneakers" width="720" height="900" decoding="async" fetchpriority="high">
+                  <img src="/images/rishi-gurung-lead.webp" alt="Rishi Gurung from the waist up against a white pilaster, in glasses and a short-sleeved striped shirt, hands clasped in front" width="720" height="900" decoding="async" fetchpriority="high">
                 </div>
                 <p class="lead-photo__credit rv rv-settle" :style="delay(220)">Photograph courtesy of the subject</p>
                 <figcaption class="lead-photo__cap rv rv-settle" :style="delay(240)"><b>Rishi Gurung</b>, software engineer, New Delhi.</figcaption>
