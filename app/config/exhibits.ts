@@ -182,12 +182,12 @@ export const exhibits: Exhibit[] = [
     letter: 'D',
     featured: true,
     client: 'Smart India Hackathon · 2023',
-    source: 'the hackathon floor',
+    source: 'a concept illustration — not a screenshot',
     title: 'SIH Grand Finalist',
     summary: 'Bharat Bharman, a cultural-heritage travel platform, taken to the Smart India Hackathon 2023 grand finale: one of 1,282 teams selected from more than 44,000, about the top 3%. The subject built the Node.js/Express backend and the FastAPI recommendation service.',
     tags: ['Node.js', 'Express', 'FastAPI', 'React'],
     year: '2023 · Team · ~Top 3%',
-    redacted: { reason: 'Hackathon build · no capture on file', line: 'Cultural-heritage travel platform' },
+    image: { src: '/images/projects/sih-2023-concept.webp', alt: 'Concept illustration for Bharat Bharman, a cultural-heritage travel platform: a line drawing of a monument for the brief, a React web app feeding a Node.js and Express backend and a FastAPI recommendation service, and the result, grand finalist at about the top 3% of 44,000+ teams.' },
     file: {
       seoTitle: 'Case File: Smart India Hackathon 2023 — grand finalist',
       seoDescription: 'Rishi Gurung’s Smart India Hackathon 2023 grand-finalist project, Bharat Bharman: one of 1,282 teams selected from 44,000+. The Node.js/Express backend and FastAPI recommendation service for a cultural-heritage travel platform.',
@@ -195,7 +195,7 @@ export const exhibits: Exhibit[] = [
       headline: 'The hackathon that went to the final',
       lead: 'At Smart India Hackathon 2023, the subject’s team took Bharat Bharman, a cultural-heritage travel platform, to the grand finale as one of 1,282 teams selected from more than 44,000. The backend and the recommendation service were Rishi’s part of it.',
       filed: '2023',
-      caption: 'Fig. 1 — a hackathon build; no capture on file.',
+      caption: 'Fig. 1 — concept illustration drawn from the project record; not a screenshot of the build.',
       body: [
         { p: 'Smart India Hackathon is a nationwide hackathon. In 2023, 1,282 teams were selected for the grand finale from more than 44,000, about the top 3%, and the subject’s team was one of them with Bharat Bharman, a platform for cultural-heritage travel.' },
         { p: 'Rishi’s part of the build was the backend: a Node.js and Express service, a FastAPI recommendation service alongside it, and contributions to the React frontend.' },
