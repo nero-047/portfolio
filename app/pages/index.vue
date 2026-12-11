@@ -172,9 +172,9 @@ onBeforeUnmount(() => {
             </div>
             <div class="front__aside">
               <div class="portrait rv rv-develop" :style="delay(180)">
-                <RtWithheld />
+                <img src="/images/rishi-gurung.webp" alt="Rishi Gurung, in a dark suit and tie, wearing round wire-rimmed glasses" width="720" height="720" decoding="async" fetchpriority="high">
               </div>
-              <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> nobody. Photograph withheld at the subject’s request.</p>
+              <p class="front__caption rv rv-settle" :style="delay(240)"><b>Pictured:</b> Rishi Gurung, software engineer, New Delhi.</p>
               <div class="front__copy dropcap rv rv-settle" :style="delay(300)">
                 <p>Rishi works across backend, web and mobile, mostly on existing systems: multi-tenant platforms, the APIs behind them, the interfaces on top, and the deployment path that puts them in front of people.</p>
                 <p>The preferred move is tracing a problem across all of those layers and finding the simplest useful change. The record runs from a contract and an internship to Prudence Technology — where the subject built NavCRM alone and now co-develops NAVFarm.</p>

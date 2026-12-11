@@ -20,7 +20,7 @@ useSeoMeta({
           <div class="notice__code">{{ error.statusCode || 500 }}</div>
           <div class="notice__photo">
             <div class="notice__frame">
-              <RtWithheld compact />
+              <img class="notice__img" src="/images/rishi-gurung.webp" alt="Rishi Gurung" width="720" height="720" decoding="async">
             </div>
             <span class="notice__stamp" aria-hidden="true">Last seen: the front page</span>
           </div>
@@ -48,6 +48,7 @@ useSeoMeta({
 .notice__code { font: 400 clamp(96px, 22vw, 180px)/1 var(--rt-display); letter-spacing: -0.02em; }
 .notice__photo { position: relative; width: 200px; margin: 8px auto 0; }
 .notice__frame { position: relative; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
+.notice__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .notice__stamp {
   position: absolute; top: 50%; right: -32px; transform: translateY(-50%) rotate(-12deg); filter: url(#fm-rough);
   border: 3px solid var(--rt-stamp); background: rgba(251, 250, 245, 0.85); padding: 4px 10px;
