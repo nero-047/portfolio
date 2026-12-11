@@ -17,7 +17,7 @@ const abs = (path: string) => site.url + (path === '/' ? '/' : path.replace(/\/$
 const ld = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c')
 
 export function usePageSeo({ title, description, path, type = 'website', suffix = true, published, modified, jsonLd }: PageSeo) {
-  const fullTitle = suffix ? `${title} — ${site.name}` : title
+  const fullTitle = suffix ? `${title} | ${site.name}` : title
   const url = abs(path)
   const image = site.url + social.image
   useSeoMeta({
@@ -54,7 +54,7 @@ export const personLd = {
   url: site.url,
   jobTitle: site.role,
   worksFor: { '@type': 'Organization', name: site.company },
-  sameAs: [site.github]
+  sameAs: [site.github, site.linkedin]
 }
 
 export const websiteLd = {

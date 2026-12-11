@@ -73,7 +73,7 @@ usePageSeo({
             </div>
             <div class="cf-related">
               <p class="cf-related__label">Related exhibits</p>
-              <NuxtLink v-for="item in related" :key="item.slug" class="link-pencil cf-related__link" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} — {{ item.title }}</NuxtLink>
+              <NuxtLink v-for="item in related" :key="item.slug" class="link-pencil cf-related__link" :to="`/case-files/${item.slug}`">Exhibit {{ item.letter }} · {{ item.title }}</NuxtLink>
             </div>
           </aside>
         </div>
@@ -106,7 +106,8 @@ usePageSeo({
 .cf-by b { color: var(--rt-ink); }
 .cf-figure { margin-top: 28px; }
 .cf-figure__screen { aspect-ratio: 2 / 1; width: 100%; }
-.cf-figure__cap { font-size: 12px; }
+.cf-figure__cap { font-size: 12px; align-items: flex-start; }
+.cf-figure__cap .frame__src { white-space: normal; overflow: visible; text-overflow: clip; text-align: right; }
 
 .cf-body { padding-block: 48px; }
 .cf-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 40px; }

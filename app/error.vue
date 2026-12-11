@@ -4,8 +4,8 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 const is404 = computed(() => props.error.statusCode === 404)
 useSeoMeta({
-  title: is404.value ? 'Missing Person — 404 | Rishi Gurung' : 'Stop the Presses | Rishi Gurung',
-  description: is404.value ? 'The page you’re after has vanished without a trace.' : 'Something went wrong at the print works.',
+  title: is404.value ? 'Missing Person: 404 | Rishi Gurung' : 'Stop the Presses | Rishi Gurung',
+  description: is404.value ? 'This page has vanished without a trace.' : 'Something went wrong at the print works.',
   robots: 'noindex'
 })
 </script>
@@ -20,14 +20,14 @@ useSeoMeta({
           <div class="notice__code">{{ error.statusCode || 500 }}</div>
           <div class="notice__photo">
             <div class="notice__frame">
-              <RtWithheld compact />
+              <img class="notice__img" src="/images/rishi-gurung.webp" alt="Rishi Gurung" width="720" height="720" decoding="async">
             </div>
             <span class="notice__stamp" aria-hidden="true">Last seen: the front page</span>
           </div>
           <p class="notice__body">
             {{ is404
-              ? 'The page you’re after has vanished without a trace — no witnesses, no forwarding address. The subject, however, remains at large and fully employable.'
-              : 'Something jammed at the print works. The edition will be back on the stands shortly — try the front page in the meantime.' }}
+              ? 'This page has vanished without a trace. No witnesses, no forwarding address. The subject remains at large and available for interview.'
+              : 'Something jammed at the print works. The edition will be back on the stands shortly; the front page is still running.' }}
           </p>
           <a class="notice__cta" href="/" @click.prevent="clearError({ redirect: '/' })">Return to the case →</a>
         </div>
@@ -48,6 +48,7 @@ useSeoMeta({
 .notice__code { font: 400 clamp(96px, 22vw, 180px)/1 var(--rt-display); letter-spacing: -0.02em; }
 .notice__photo { position: relative; width: 200px; margin: 8px auto 0; }
 .notice__frame { position: relative; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--rt-ink); background: var(--rt-paper); }
+.notice__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .notice__stamp {
   position: absolute; top: 50%; right: -32px; transform: translateY(-50%) rotate(-12deg); filter: url(#fm-rough);
   border: 3px solid var(--rt-stamp); background: rgba(251, 250, 245, 0.85); padding: 4px 10px;
