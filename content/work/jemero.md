@@ -3,7 +3,7 @@ title: Jemero
 description: A multi-tenant SaaS CRM where custom objects and fields are data rather than code, on a metadata-driven PostgreSQL core.
 order: 4
 context: Personal project
-status: Pre-launch
+status: Public launch 7 January 2027
 stack: [Nuxt 4, Vue 3, Hono, Drizzle, PostgreSQL, Yjs]
 ---
 

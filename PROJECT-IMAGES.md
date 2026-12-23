@@ -7,15 +7,23 @@ generated "illustrative previews". NavCRM and NAVFarm are client software whose
 interfaces show customer data, and an image that only *looks* like the product tells a
 visitor less than nothing.
 
-So an exhibit only gets a screenshot when a real, approved capture exists. Every
-exhibit on the broadsheet carries an image, so a project without one needs a
-deliberate decision (a different exhibit, or a layout change) rather than a stand-in.
+So an exhibit only gets an image when a real, approved one exists:
+
+- **Jemero** and **NavCRM**: public product screens with sample data.
+- **NAVFarm**: the console with every farm name and figure replaced by sample data,
+  and captioned as such.
+- **create-nero-saas**: the help text the CLI prints, set as a terminal.
+- **Smart India Hackathon**: a concept mockup, captioned as a mockup.
+- **Navfarm.com**: the public homepage.
+
+An exhibit without one sets `redacted` instead of `image`, and the frame shows a
+redacted evidence card that says why.
 
 ## Adding an image
 
 1. Put the file under `public/images/` (`.webp` or `.avif` for photographic captures).
 2. In [`app/config/exhibits.ts`](app/config/exhibits.ts), point the exhibit's `image`
-   at it and write `file.alt` and `file.caption` to describe what is actually shown.
+   at it and write `image.alt` and `file.caption` to describe what is actually shown.
 
 The broadsheet renders every capture in greyscale with a multiply blend, so the
 original colours do not need to match the page.
@@ -30,8 +38,8 @@ original colours do not need to match the page.
 
 ## The social card
 
-`public/images/social/card.png` (1200×630) is built from the real F1-75 poster asset,
-not from a generic preview image. Its source is
+`public/images/social/card.png` (1200×630) is a small front page set
+in the site's own typefaces, with the halftone portrait. Its source is
 [`scripts/og-card/card.html`](scripts/og-card/card.html), which includes the one-line
 headless-Chrome command that regenerates it. It is not part of the build, so the project
 has no browser dependency.

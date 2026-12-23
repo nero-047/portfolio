@@ -9,6 +9,7 @@
     "generate": "npm run build",
     "preview": "npx wrangler pages dev .output/public",
     "deploy": "npm run build && npx wrangler pages deploy .output/public --project-name rishigurung",
+    "typecheck": "vue-tsc -b --noEmit",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

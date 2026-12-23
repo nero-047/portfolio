@@ -20,6 +20,7 @@ export const site = {
   github: 'https://github.com/nero-047',
   githubHandle: '@nero-047',
   linkedin: 'https://www.linkedin.com/in/rishi-gurung-349218316',
+  npm: 'https://www.npmjs.com/~nero-047',
   x: 'https://x.com/047nero',
   xHandle: '@047nero'
 } as const

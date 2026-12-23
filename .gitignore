@@ -29,3 +29,7 @@ public/robots.txt
 
 # Wrangler local state
 .wrangler
+
+# Unrelated local scripts
+test.ps1
+rdp/

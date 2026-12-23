@@ -43,7 +43,10 @@ export default defineNuxtConfig({
     preset: 'static',
     prerender: {
       // The homepage links every case file, so crawling from / finds them all.
-      crawlLinks: true
+      crawlLinks: true,
+      // Emit /case-files/x.html, so Cloudflare Pages serves the canonical URL (no trailing
+      // slash) directly. As x/index.html it answered every one with a 308 to x/.
+      autoSubfolderIndex: false
     }
   }
 })
