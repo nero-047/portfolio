@@ -6,7 +6,7 @@ role: Software Engineer
 context: Prudence Technology / Navfarm
 year: 2026–present
 status: Ongoing
-stack: [Nx, Next.js, NestJS, Drizzle ORM, MySQL, Redis]
+stack: [Nx, Next.js, NestJS, Drizzle ORM, MySQL]
 diagram: navfarm-tenancy
 ---
 

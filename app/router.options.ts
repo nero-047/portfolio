@@ -17,6 +17,6 @@ export default <RouterConfig>{
     const land = () => savedPosition ?? (to.hash ? { el: to.hash, top: anchorOffset(), behavior: 'instant' as const } : { left: 0, top: 0, behavior: 'instant' as const })
     if (from === START_LOCATION) return land()
     // Wait for the new page to exist before measuring where to land.
-    return new Promise(resolve => useNuxtApp().hooks.hookOnce('page:finish', () => requestAnimationFrame(() => resolve(land()))))
+    return new Promise(resolve => useNuxtApp().hooks.hookOnce('page:finish', () => { requestAnimationFrame(() => resolve(land())) }))
   }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { personLd, websiteLd } from '~/composables/usePageSeo'
+import { personLd, profileLd, websiteLd } from '~/composables/usePageSeo'
 import { exhibits, type Exhibit } from '~/config/exhibits'
 import { icons } from '~/utils/icons'
 import { replayIntro, whenIntroDone } from '~/utils/intro'
@@ -11,7 +11,7 @@ definePageMeta({ viewTransition: { enabled: true, toTypes: ['nav-back'] } })
 usePageSeo({
   title: 'Rishi Gurung - Software Engineer, Delhi',
   description: 'Rishi Gurung, software engineer in Delhi. Sole developer of NavCRM, a multi-tenant CRM in internal production use (NestJS API, Next.js web app, React Native Android app), and co-developer of the NAVFarm farm ERP.',
-  path: '/', suffix: false, jsonLd: [personLd, websiteLd]
+  path: '/', suffix: false, jsonLd: [profileLd, personLd, websiteLd]
 })
 
 const { email, github, linkedin, x } = site
@@ -49,6 +49,7 @@ const printTransition = (slug: string) => ({ viewTransitionName: `exhibit-${slug
 const dateline = useState('edition-date', () => new Intl.DateTimeFormat('en-GB', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
 }).format(new Date()).replace(/,/g, ''))
+const editionYear = computed(() => dateline.value.split(' ').at(-1))
 // The dateline types itself out once the intro hands over (reduced motion: shown whole).
 const typed = ref(dateline.value.length)
 let stopDateline = () => {}
@@ -58,17 +59,17 @@ const stack = [
   ['NestJS', 'NEST', 'Most days', 'Primary tool'], ['MySQL', 'SQL', 'Most days', 'Primary tool'],
   ['React Native', 'RN', 'NavCRM Android', 'Comfortable'], ['Drizzle ORM', 'DRZ', 'In projects', 'Comfortable'],
   ['Nuxt 4 + Vue 3', 'NUXT', 'Jemero', 'Comfortable'], ['Hono', 'HONO', 'Jemero', 'Comfortable'],
-  ['PostgreSQL', 'PG', 'JSONB·partitions·FTS', 'Comfortable'], ['Redis', 'RDS', 'In projects', 'Comfortable'],
+  ['PostgreSQL', 'PG', 'JSONB·partitions·FTS', 'Comfortable'], ['Redis · BullMQ', 'RDS', 'create-nero-saas', 'Comfortable'],
   ['JWT · SSO · 2FA · RBAC', 'SEC', 'Tenant isolation', 'Comfortable'], ['Socket.IO', 'WS', 'Real-time', 'Comfortable'],
-  ['OpenAI · LangChain', 'AI', 'Tool calling·speech-to-text', 'Comfortable'], ['Vitest · Jest · Playwright', 'TEST', 'Every PR', 'Comfortable'],
-  ['Docker · GitHub Actions', 'CI', 'CI/CD', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·CDN', 'Comfortable'],
+  ['OpenAI · LangChain', 'AI', 'Tool calling·speech-to-text', 'Comfortable'], ['Vitest · Jest · Playwright', 'TEST', 'NavCRM·Jemero', 'Comfortable'],
+  ['Docker · GitHub Actions', 'CI', 'CI/CD', 'Comfortable'], ['Cloudflare', 'CF', 'Pages·CDN', 'Comfortable'], ['Nx monorepos', 'NX', 'NAVFarm·Jemero', 'Comfortable'],
   ['Linux & IIS', 'OPS', 'Deployments', 'Comfortable'], ['AWS', 'AWS', 'Academy courses', 'Coursework'],
   ['Python · C++', 'PY', 'FastAPI·SIH', 'Working use'],
   ['Java', 'JAVA', 'Self-study', 'Learning'], ['Spring Boot', 'SPRG', 'Self-study', 'Learning']
 ]
 
 const career = [
-  ['May 2026 – Now', 'Software Developer', 'Prudence Technology', 'Sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS and Drizzle API, Next.js web app, React Native Android app, separate operator and tenant databases, SSO, 2FA and role-based access. Wrote the test suites for all three and a CI gate that runs lint, build and tests on every pull request. Co-develops NAVFarm in a team of two and built its voice assistant. Owns code review, releases and deployments.'],
+  ['May 2026 – Now', 'Software Developer', 'Prudence Technology', 'Sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS and Drizzle API, Next.js web app, React Native Android app, separate operator and tenant databases, SSO, 2FA and role-based access. Wrote the test suites for all three, and CI gates that run lint, build and tests on every API and web pull request. Co-develops NAVFarm in a team of two and built its voice assistant. Owns code review, releases and deployments.'],
   ['Jan – Apr 2026', 'Mobile App Developer Intern', 'Prudence Technology', 'Built the first NavCRM prototype alone (APIs, web and mobile screens, login) and revised it from user feedback. Built consultingprudence.com and its booking chatbot on the OpenAI API, with tool calling and LangChain.'],
   ['Oct – Dec 2025', 'Contract Web Developer', 'NAVFarm', 'Rebuilt navfarm.com solo from a static HTML export. Cut average load time from about 6.5s to under 3s with a Cloudflare CDN, caching and lazy loading. Added an ROI calculator and lead forms that write to Google Sheets.'],
   ['2022 – 2026', 'B.Tech, Computer Science & Engineering', 'Chandigarh Engineering College (CGC Landran)', 'Smart India Hackathon 2023 grand finalist, about the top 3% of 44,000+ teams. 1st place, Coding Blocks Web Development Competition 2022. AWS Academy certificates in Cloud Foundations and Data Engineering.']
@@ -79,6 +80,25 @@ const desk = [
   { label: 'The Desk', value: 'Delhi, India', note: 'IST · UTC+5:30.' },
   { label: 'Availability', value: 'Open to engineering roles', note: 'Full-time at Prudence Technology. Open to backend and full-stack software engineering roles.' }
 ]
+
+// There is no server, so the form writes the email and hands it to the visitor's mail app.
+const letterOpened = ref(false)
+function sendLetter(e: Event) {
+  const data = new FormData(e.target as HTMLFormElement)
+  const field = (name: string) => String(data.get(name) ?? '').trim()
+  const subject = field('subject') || `A letter from ${field('name')}`
+  const body = `${field('message')}\n\n${field('name')}\n${field('email')}`
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`
+  letterOpened.value = true
+}
+const copied = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | undefined
+async function copyEmail() {
+  try { await navigator.clipboard.writeText(email) } catch { return }
+  copied.value = true
+  clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => { copied.value = false }, 2000)
+}
 
 onMounted(() => {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -97,6 +117,7 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 onBeforeUnmount(() => {
+  clearTimeout(copyTimer)
   stopDateline()
   window.removeEventListener('scroll', onScroll)
 })
@@ -158,7 +179,7 @@ onBeforeUnmount(() => {
             <div>
               <span class="front__case rv rv-settle">Case No. 047 · Findings Published</span>
               <h2 class="front__title rv rv-settle" :style="delay(60)">Delhi engineer builds a multi-tenant CRM alone, <em>from database to Android app.</em></h2>
-              <p class="front__lead rv rv-settle" :style="delay(140)">Rishi Gurung, Software Developer at Prudence Technology, is the sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS API, Next.js web app and React Native Android app, with tests and a CI gate on every pull request. On the same desk: NAVFarm, a multi-tenant farm ERP co-developed in a team of two.</p>
+              <p class="front__lead rv rv-settle" :style="delay(140)">Rishi Gurung, Software Developer at Prudence Technology, is the sole developer of NavCRM, a multi-tenant CRM in internal production use: NestJS API, Next.js web app and React Native Android app, with tests on all three. On the same desk: NAVFarm, a multi-tenant farm ERP co-developed in a team of two.</p>
               <p class="front__by rv rv-settle" :style="delay(200)">By <b>The Investigation Desk</b>  ·  Reporting from Delhi, between NAVFarm and NavCRM</p>
               <div class="front__actions rv rv-settle" :style="delay(260)">
                 <a class="btn btn--lg" href="#work">Read the work →</a>
@@ -192,7 +213,7 @@ onBeforeUnmount(() => {
       <!-- Selected works -->
       <section id="work" class="sec">
         <div class="wrap-rt">
-          <RtSectionHead kicker="The Evidence" title="Selected Works" meta="Exhibits A – D · Entered 2023 – Now" />
+          <RtSectionHead kicker="The Evidence" title="Selected Works" :meta="`Exhibits ${lead.letter} – ${exhibitGrid.at(-1)?.letter} · Entered 2023 – Now`" />
 
           <article :id="`exhibit-${lead.slug}`" class="ex ex--lead">
             <div class="ex__media rv rv-develop">
@@ -224,7 +245,7 @@ onBeforeUnmount(() => {
           </article>
 
           <div class="ex-grid">
-            <article v-for="(item, i) in exhibitGrid" :id="`exhibit-${item.slug}`" :key="item.slug" class="ex ex--card rv rv-settle" :style="delay((i % 3) * 60)">
+            <article v-for="(item, i) in exhibitGrid" :id="`exhibit-${item.slug}`" :key="item.slug" class="ex ex--card rv rv-settle" :style="delay((i % 2) * 60)">
               <span class="ex__letter">Exhibit {{ item.letter }}</span>
               <span class="ex__client">{{ item.client }}</span>
               <h3 class="ex__title">{{ item.title }}</h3>
@@ -305,28 +326,32 @@ onBeforeUnmount(() => {
       <!-- Contact -->
       <section id="contact" class="sec sec--contact">
         <div class="wrap-rt">
-          <RtSectionHead kicker="Contact" title="Letters & Commissions" meta="The desk is open · 2026" />
+          <RtSectionHead kicker="Contact" title="Letters & Commissions" :meta="`The desk is open · ${editionYear}`" />
           <div class="letters rv rv-settle">
             <div class="letters__form">
               <h3>Put it in writing</h3>
-              <p class="letters__intro">Have a role or a project? Send it here and Rishi will reply.</p>
-              <form :action="`mailto:${email}`" method="post" enctype="text/plain">
+              <p class="letters__intro">Have a role or a project? Fill this in and it opens as an email, ready to send. Rishi will reply.</p>
+              <form :action="`mailto:${email}`" method="post" enctype="text/plain" @submit.prevent="sendLetter">
                 <div class="letters__pair">
-                  <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" placeholder="Jane Doe" required></div>
-                  <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="jane@company.com" required></div>
+                  <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" placeholder="Jane Doe" required></div>
+                  <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
                 </div>
                 <div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="A role or a contract"></div>
                 <div class="field"><label for="contact-message">The story</label><textarea id="contact-message" name="message" placeholder="Tell Rishi what you're building." required /></div>
                 <div class="letters__actions">
                   <span>Replies come from Delhi · IST</span>
-                  <button type="submit" class="btn btn--lg">Send the letter</button>
+                  <button type="submit" class="btn btn--lg">Write the email</button>
                 </div>
+                <p class="letters__status" role="status">
+                  <template v-if="letterOpened">The letter should now be open in your mail app, ready to send. If nothing opened, write to {{ email }}.</template>
+                </p>
               </form>
             </div>
             <div class="letters__desk">
               <div v-for="(item, i) in desk" :key="item.label" class="desk__item" :class="{ 'desk__item--first': i === 0 }">
                 <p class="desk__label">{{ item.label }}</p>
                 <p class="desk__value"><a v-if="item.href" class="link-pencil" :href="item.href">{{ item.value }}</a><template v-else>{{ item.value }}</template></p>
+                <button v-if="item.href" type="button" class="desk__copy" @click="copyEmail"><span aria-live="polite">{{ copied ? 'Copied' : 'Copy address' }}</span></button>
                 <p class="desk__note">{{ item.note }}</p>
               </div>
               <div class="desk__socials">
@@ -369,7 +394,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="foot__stamp"><span aria-hidden="true">Case Closed</span></div>
         <div class="foot__bottom">
-          <span>© 2026 The Rishi Gurung Times · All rights reserved · Printed in Delhi</span>
+          <span>© {{ editionYear }} The Rishi Gurung Times · All rights reserved · Printed in Delhi</span>
           <div class="foot__icons">
             <a :href="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.github" /></svg></a>
             <a :href="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path :d="icons.linkedin" /></svg></a>
@@ -529,17 +554,12 @@ onBeforeUnmount(() => {
 .ex__open span { transition: transform 0.15s; }
 .ex:hover .ex__open span { transform: translateX(4px); }
 
-.ex-grid { display: grid; grid-template-columns: 1fr; }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ex--card { display: flex; flex-direction: column; border-top: 1px solid var(--rt-ink-25); padding: 26px 0; }
 @media (min-width: 600px) {
   .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ex--card { border-right: 1px solid var(--rt-ink-25); padding-right: 26px; }
-  .ex--card:nth-child(2n) { border-right: 0; padding-right: 0; }
-}
-@media (min-width: 940px) {
-  .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ex--card:nth-child(2n) { border-right: 1px solid var(--rt-ink-25); padding-right: 26px; }
-  .ex--card:nth-child(3n) { border-right: 0; padding-right: 0; }
+  .ex--card:nth-child(2n) { border-right: 0; padding-inline: 26px 0; }
 }
 .ex__frame-wrap { margin-top: 16px; }
 .also { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; border-top: 2px solid var(--rt-ink); padding-top: 16px; }
@@ -548,6 +568,7 @@ onBeforeUnmount(() => {
 .also__year { margin-left: 8px; font: 400 12px/1.5 var(--rt-mono); color: var(--rt-ink-soft); }
 
 .frame__screen { height: 176px; }
+@media (min-width: 600px) { .ex--card .frame__screen { height: auto; aspect-ratio: 16 / 9; } }
 .frame__screen--lead { height: auto; aspect-ratio: 16 / 9; }
 @media (min-width: 940px) { .frame__screen--lead { aspect-ratio: auto; height: 272px; } }
 .frame__screen img { transition: transform 0.5s ease-out; }
@@ -612,7 +633,7 @@ onBeforeUnmount(() => {
 .ledger__body { font: 400 15px/1.55 var(--rt-text); color: var(--rt-ink-soft); }
 
 /* Letters & commissions */
-.letters { display: grid; grid-template-columns: 1fr; border: 2px solid var(--rt-ink); }
+.letters { display: grid; grid-template-columns: minmax(0, 1fr); border: 2px solid var(--rt-ink); }
 @media (min-width: 600px) { .letters { grid-template-columns: 1.15fr 0.85fr; } }
 .letters__form { border-bottom: 2px solid var(--rt-ink); padding: 24px; }
 @media (min-width: 600px) { .letters__form { border-bottom: 0; border-right: 2px solid var(--rt-ink); padding: 36px; } }
@@ -627,10 +648,17 @@ onBeforeUnmount(() => {
   padding: 12px 14px; font: 400 16px/1.5 var(--rt-text); color: var(--rt-ink);
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--rt-ink-faint); opacity: 1; }
-.field input:focus, .field textarea:focus { outline: none; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--rt-stamp); outline-offset: 2px; }
 .field textarea { display: block; min-height: 120px; resize: vertical; }
 .letters__actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .letters__actions span { font: 400 11px/1.5 var(--rt-gothic); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rt-ink-soft); }
+.letters__status { margin-top: 14px; font: 400 15px/1.5 var(--rt-text); color: var(--rt-ink-soft); }
+.letters__status:empty { display: none; }
+.desk__copy {
+  margin-top: 8px; border: 1px solid var(--rt-ink); background: transparent; padding: 6px 12px; cursor: pointer; color: var(--rt-ink);
+  font: 700 11px/1.5 var(--rt-gothic); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.15s, color 0.15s;
+}
+.desk__copy:hover { background: var(--rt-ink); color: var(--rt-paper); }
 .letters__desk { display: flex; flex-direction: column; background: var(--rt-paper-warm); padding: 24px; }
 @media (min-width: 600px) { .letters__desk { padding: 32px; } }
 .desk__item { border-bottom: 1px solid var(--rt-ink-25); padding-block: 16px; }

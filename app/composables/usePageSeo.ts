@@ -35,6 +35,7 @@ export function usePageSeo({ title, description, path, type = 'website', suffix 
     ogImageAlt: social.alt,
     ogImageType: 'image/png',
     twitterCard: 'summary_large_image',
+    twitterCreator: site.xHandle,
     twitterTitle: fullTitle,
     twitterDescription: description,
     twitterImage: image,
@@ -53,8 +54,31 @@ export const personLd = {
   alternateName: site.handle,
   url: site.url,
   jobTitle: site.role,
+  description: 'Software engineer in Delhi building multi-tenant platforms: data model, API, web and mobile apps, and deployment.',
+  image: `${site.url}/images/rishi-gurung-lead.webp`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
   worksFor: { '@type': 'Organization', name: site.company },
-  sameAs: [site.github, site.linkedin]
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Chandigarh Engineering College, Landran' },
+  knowsAbout: ['Multi-tenant architecture', 'TypeScript', 'NestJS', 'Next.js', 'React Native', 'Nuxt', 'Hono', 'MySQL', 'PostgreSQL', 'Drizzle ORM'],
+  sameAs: [site.github, site.linkedin, site.x, site.npm]
+}
+
+export const profileLd = {
+  '@type': 'ProfilePage',
+  url: `${site.url}/`,
+  mainEntity: { '@id': `${site.url}/#person` }
+}
+
+/** A case file: an article by Rishi about one exhibit. */
+export function caseFileLd({ headline, description, path, image }: { headline: string; description: string; path: string; image?: string }) {
+  return {
+    '@type': 'Article',
+    headline,
+    description,
+    mainEntityOfPage: abs(path),
+    image: site.url + (image ?? social.image),
+    author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: site.url }
+  }
 }
 
 export const websiteLd = {

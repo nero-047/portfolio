@@ -5,7 +5,7 @@ The personal site of **Rishi Gurung** (`nero`). Live at **<https://nero.is-a.dev
 The design is a newspaper broadsheet: a front page, an evidence file of selected
 work, and a case file for each exhibit. The layout, type and effects are ported from
 [roberttran.com.au](https://www.roberttran.com.au/); every word and fact is Rishi's,
-drawn from the résumé and the project write-ups in `content/work/`.
+drawn from the résumé and checked against the project repositories.
 
 ---
 
@@ -46,7 +46,7 @@ npm run dev          # http://localhost:3000
 npm run build        # sitemap + nuxt generate → .output/public
 npm run preview      # wrangler pages dev on the built output
 npm run deploy       # build, then wrangler pages deploy
-npx vue-tsc --noEmit -p tsconfig.json   # typecheck
+npm run typecheck    # vue-tsc across the app, server and config
 ```
 
 `npm run sitemap` regenerates `public/sitemap.xml` and `public/robots.txt` on their own.

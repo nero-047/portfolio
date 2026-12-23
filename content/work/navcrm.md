@@ -1,6 +1,6 @@
 ---
 title: NavCRM
-description: A multi-tenant CRM platform — completed, and now maintained across backend APIs, web interfaces and a React Native application.
+description: A multi-tenant CRM platform, built as its sole developer across the backend API, the web app and a React Native application.
 order: 1
 role: Software Engineer
 context: Prudence Technology
@@ -12,16 +12,14 @@ diagram: navcrm-surfaces
 
 ## Context
 
-NavCRM is a multi-tenant CRM platform. It was already part-built when I picked it up —
-during what was nominally a mobile internship — and the work grew from there: I took it
-to completion across web and mobile, and I maintain it now.
+NavCRM is a multi-tenant CRM platform. I built the first prototype during what was
+nominally a mobile internship, and the work grew from there: as its sole developer I took
+it from that prototype to internal production use across web and mobile, and I maintain it
+now.
 
-Finishing someone else's system is a different job from starting your own, and it is
-the job most software actually is.
+## The problem with a system in use
 
-## The problem with inherited systems
-
-The hard part of an existing system is not writing the next feature. It is knowing what
+The hard part of a system people already use is not writing the next feature. It is knowing what
 the next feature will break.
 
 A CRM spans three surfaces — a React Native application, a web interface, and the HTTP
@@ -37,16 +35,15 @@ path, drawn once.
 
 ## My contribution
 
-I built out the core multi-tenant web and backend capabilities and the APIs behind the
-React Native application — well past the original scope of a mobile internship — carried
-the system to completion, and now maintain it across both surfaces.
+I built the multi-tenant backend, the web app and the React Native application, well past
+the original scope of a mobile internship, and now maintain all three.
 
 That covers the working parts of a CRM: leads, opportunities, tasks, meetings, notes,
 contacts, clients and complaint tickets, plus metadata-driven fields, SSO, two-factor
 authentication, JWT auth and a platform admin portal.
 
-I did not start it, and I am not going to claim I did. What I can say is that it is
-finished, it runs, and when something is wrong with it the person who fixes it is me.
+It is in internal production use, and when something is wrong with it the person who fixes
+it is me.
 
 Practically, that means a change usually lands in several places at once, and the useful
 skill is holding all of them in view rather than fixing the symptom nearest to the bug

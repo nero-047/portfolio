@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { breadcrumbLd } from '~/composables/usePageSeo'
+import { breadcrumbLd, caseFileLd } from '~/composables/usePageSeo'
 import { exhibitBySlug } from '~/config/exhibits'
 
 // Opening a case file slides forward (see the view-transition rules in broadsheet.css).
@@ -20,7 +20,7 @@ usePageSeo({
   path: `/case-files/${exhibit.slug}`,
   type: 'article',
   suffix: false,
-  jsonLd: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: exhibit.title, path: `/case-files/${exhibit.slug}` }])]
+  jsonLd: [caseFileLd({ headline: file.headline, description: file.seoDescription, path: `/case-files/${exhibit.slug}`, image: exhibit.image?.src }), breadcrumbLd([{ name: 'Home', path: '/' }, { name: exhibit.title, path: `/case-files/${exhibit.slug}` }])]
 })
 </script>
 
